@@ -383,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     gl.uniform1f(u("uDs"), KEY.domStart); gl.uniform1f(u("uDe"), KEY.domEnd);
     gl.uniform1f(u("uSs"), KEY.spillStart); gl.uniform1f(u("uSe"), KEY.spillEnd); gl.uniform1f(u("uSpill"), KEY.spill);
 
-    var lost = false, seeking = false, pending = null, shown = -1;
+    var lost = false, seeking = false, seekAt = 0, pending = null, shown = -1;
     canvas.addEventListener("webglcontextlost", function(e){ e.preventDefault(); lost = true; stage.classList.remove("live"); });
     function draw(){
       if (lost || video.readyState < 2) return;
@@ -400,7 +400,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       var f = pending; pending = null;
       var t = Math.min(f / FPS + .5 / FPS, video.duration - .5 / FPS);
       if (Math.abs(video.currentTime - t) < .5 / FPS) { draw(); return; }
-      seeking = true; video.currentTime = t;
+      seeking = true; seekAt = performance.now(); video.currentTime = t;
     }
     function render(f){ f = Math.round(Math.max(0, Math.min(FRAMES - 1, f))); if (f === shown) return; shown = f; pending = f; flush(); }
     video.addEventListener("seeked", function(){ seeking = false; draw(); flush(); });
@@ -427,6 +427,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
         var t = (now - start) / 1000;
         target = Math.sin(t * .45) * Math.max(0, Math.sin(t * .23)) * .9;
       }
+      // proteção: se uma busca de quadro travar, libera e tenta de novo
+      if (seeking && now - seekAt > 600) { seeking = false; shown = -1; }
       var dt = Math.min(100, now - prev); prev = now;
       x += (target - x) * (test ? 1 : 1 - Math.pow(.9, dt / 16.7));
       cur = frameOf(x);
@@ -434,9 +436,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    video.src = "img/raposa/raposa-" + (small ? "mobile" : "desktop") + ".mp4";
-    video.load();
-    var p = video.play(); if (p && p.then) p.then(function(){ video.pause(); }, function(){});
+    var url = "img/raposa/raposa-" + (small ? "mobile" : "desktop") + ".mp4";
+    function use(src){
+      video.src = src; video.load();
+      var p = video.play(); if (p && p.then) p.then(function(){ video.pause(); }, function(){});
+    }
+    // baixa o vídeo inteiro antes: assim dá para pular para qualquer quadro,
+    // mesmo quando o servidor não deixa buscar pedaços do arquivo
+    if (window.fetch && window.URL && URL.createObjectURL) {
+      fetch(url).then(function(r){ if (!r.ok) throw 0; return r.blob(); })
+        .then(function(b){ use(URL.createObjectURL(b)); }, function(){ use(url); });
+    } else use(url);
     requestAnimationFrame(tick);
   })();
 </script>

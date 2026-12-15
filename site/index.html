@@ -438,7 +438,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     // O vídeo guarda "raios": quadro 0 = olhando para frente; depois, para cada uma das
     // 8 direções (direita, diagonal cima-direita, cima, ... em volta), PER quadros do centro até o fim do giro.
     // alvo: tx (-1 esquerda .. 1 direita) e ty (-1 baixo .. 1 cima)
-    var tx = 0, ty = 0, ray = 0, rad = 0, fade = null, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
+    var tx = 0, ty = 0, sx = 0, sy = 0, ray = 0, fade = null, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
     function aim(px, py){
       var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, hy = r.top + r.height * .3; // altura da cabeça
       var dx = px - cx, dy = hy - py;
@@ -451,17 +451,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     document.documentElement.addEventListener("mouseleave", function(){ mouse = false; });
     window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
     if (test) { tx = Math.max(-1, Math.min(1, +test[1])); ty = Math.max(-1, Math.min(1, +(test[2] || 0))); }
-    var STEP = 2 * Math.PI / RAYS;
+    var STEP = 2 * Math.PI / RAYS, HYS = .1; // HYS: folga (em radianos) antes de trocar de direção
     function wrap(a){ while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
-    function want(){ // direção e intensidade desejadas, com folga para não ficar trocando de direção
-      var m = Math.min(1, Math.hypot(tx, ty)), a = Math.atan2(ty, tx);
-      if (m < .04) return {ray: ray, rad: 0};
-      var k = ((Math.round(a / STEP) % RAYS) + RAYS) % RAYS;
-      if (k !== ray && Math.abs(wrap(a - ray * STEP)) < STEP * .5 + .12) k = ray;
-      return {ray: k, rad: m * Math.max(0, Math.cos(wrap(a - k * STEP)))};
-    }
+    // perto da cabeça o olhar cresce devagar (zona macia), depois acompanha a distância
+    function curve(m){ var z = .2; m = Math.min(1, m); return (m < z ? m * m / (2 * z) : m - z / 2) / (1 - z / 2); }
     function idx(k, i){ return i <= 0 ? 0 : 1 + k * PER + Math.min(PER, i) - 1; }
-    function ease(t){ return t * t * (3 - 2 * t); }
+    function ease(t){ t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
     function tick(now){
       if (!test && !mouse && now - lastMove > 2500) {
         // parado: olha em volta devagar, com pausas olhando para frente
@@ -470,21 +465,21 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       }
       // proteção: se uma busca de quadro travar, libera e tenta de novo
       slots.forEach(function(s){ if (s.busy && now - s.at > (s.v.seeking ? 2500 : 500)) { s.busy = false; s.have = -1; pump(s); } });
-      var dt = Math.min(100, now - prev), w = want(); prev = now;
-      if (test) { ray = w.ray; rad = w.rad; fade = null; }
-      else {
-        var k = 1 - Math.pow(.9, dt / 16.7);
-        if (w.ray !== ray && !fade) {
-          var d = Math.abs(((w.ray - ray) % RAYS + RAYS) % RAYS); d = Math.min(d, RAYS - d);
-          // direção vizinha: troca com um esmaecer curto; direção longe: passa perto do centro antes
-          if (d > 1) rad += (0 - rad) * Math.max(k, .12);
-          if (d === 1 || rad < .12) { fade = {from: idx(ray, Math.round(rad * PER)), t: 0}; ray = w.ray; }
-        }
-        if (w.ray === ray) rad += (w.rad - rad) * k;
+      var dt = Math.min(100, now - prev); prev = now;
+      // o olhar segue o mouse como um ponto que desliza (nada de saltos): ao cruzar a raposa
+      // de um lado para o outro ele passa pelo centro, onde todas as direções se encontram
+      var k = test ? 1 : 1 - Math.exp(-dt / 90);
+      sx += (tx - sx) * k; sy += (ty - sy) * k;
+      var m = curve(Math.hypot(sx, sy)), ang = Math.atan2(sy, sx);
+      function posOf(r){ return Math.min(PER, m * PER * Math.max(0, Math.cos(wrap(ang - r * STEP)))); }
+      // troca de direção: só depois da folga, com um esmaecer curto que nunca fica parado no meio
+      if (m > .01 && Math.abs(wrap(ang - ray * STEP)) > STEP * .5 + (test ? 0 : HYS) && (!fade || test)) {
+        var nk = ((Math.round(ang / STEP) % RAYS) + RAYS) % RAYS;
+        fade = test ? null : {from: idx(ray, Math.round(posOf(ray))), t: 0}; ray = nk;
       }
-      var pos = Math.max(0, Math.min(PER, rad * PER)), fa, fb, mix;
+      var pos = posOf(ray), fa, fb, mix;
       if (fade) {
-        fade.t = Math.min(1, fade.t + dt / 140);
+        fade.t = Math.min(1, fade.t + dt / 160);
         fa = fade.from; fb = idx(ray, Math.round(pos)); mix = ease(fade.t);
         if (fade.t >= 1) fade = null;
       } else {

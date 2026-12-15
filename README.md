@@ -14,8 +14,8 @@ marca/         logo horizontal, ícone de perfil e raposa recortada
 
 ## Publicar
 
-Hospedado no Cloudflare Pages (projeto `bluefoxia`):
+Hospedado no Cloudflare Pages (projeto `bluefoxia`), ligado a este repositório:
 
-```bash
-npx wrangler pages deploy site --project-name=bluefoxia --branch=main
-```
+- Cada envio (push) para `main` publica o site automaticamente.
+- Pasta publicada: `site/` (sem comando de build).
+- Outros ramos geram endereços de prévia, sem mexer no site principal.

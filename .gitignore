@@ -1,0 +1,5 @@
+tools/
+previews/
+.wrangler/
+node_modules/
+*.log

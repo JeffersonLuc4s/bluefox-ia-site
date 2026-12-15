@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueFox IA | Sites, Agentes de IA, Social Media e Tráfego Pago</title>
+<meta name="description" content="A BlueFox IA impulsiona negócios pequenos e grandes com criação de sites, agentes autônomos de IA, social media e gestão de tráfego. Atendimento em todo o Brasil.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="BlueFox IA | Tecnologia que faz o seu negócio crescer">
+<meta property="og:description" content="Sites, agentes de IA, posts para Instagram e anúncios. Tudo em um só lugar.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B3F; --navy-2:#0F2552; --ink:#0A1530; --blue:#1E6BFF; --cyan:#22D3EE;
+  --text:#E8EEFC; --muted:#9FB0D6; --card:#112A5C; --line:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,#1E6BFF 0%,#22D3EE 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(30,107,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(34,211,238,.4)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn svg{width:20px;height:20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,21,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Sora;font-weight:800;font-size:21px}
+.brand img{width:42px;height:42px;border-radius:12px}
+.brand span{color:var(--cyan)}
+.menu{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+.menu a:hover{color:#fff}
+.nav .btn{padding:11px 20px;font-size:15px}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+.burger svg{width:28px;height:28px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:90px 0 100px;background:
+  radial-gradient(700px 420px at 80% 30%,rgba(30,107,255,.28),transparent 70%),
+  radial-gradient(500px 300px at 10% 90%,rgba(34,211,238,.12),transparent 70%),var(--navy)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:var(--cyan);font-size:14px;font-weight:600;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;margin-bottom:22px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:560px;margin-bottom:34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art img{position:relative;width:100%;height:auto;max-width:400px;filter:drop-shadow(0 20px 50px rgba(30,107,255,.55));animation:float 6s ease-in-out infinite}
+.hero-grid>*,.why>*{min-width:0}
+body{overflow-x:hidden}
+.hero-art::before{content:"";position:absolute;inset:12% 14%;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.25),transparent 65%);filter:blur(30px)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
+.tags span{font-size:13px;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03)}
+
+/* sections */
+section{padding:96px 0}
+.head{text-align:center;max-width:680px;margin:0 auto 56px}
+.eyebrow{color:var(--cyan);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.head h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.head p{color:var(--muted);font-size:17px}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:linear-gradient(180deg,rgba(17,42,92,.75),rgba(15,37,82,.45));border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(30,107,255,.15);border:1px solid rgba(30,107,255,.35);margin-bottom:20px}
+.icon svg{width:26px;height:26px;stroke:var(--cyan)}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+.card li{font-size:14.5px;color:var(--text);padding-left:24px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.card.featured{grid-column:span 2;background:linear-gradient(135deg,rgba(30,107,255,.25),rgba(34,211,238,.08)),var(--card);border-color:rgba(34,211,238,.3)}
+.card.featured .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--ink);background:var(--cyan);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+
+.alt{background:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:28px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:Sora;font-weight:800;font-size:34px;display:block;margin-bottom:12px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.why-img{border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(30,107,255,.35),transparent 70%),var(--navy);border:1px solid var(--line);display:grid;place-items:center;padding:40px}
+.why-img img{width:100%;height:auto;max-width:340px}
+.why h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+.why > div > p{color:var(--muted);margin-bottom:28px;font-size:17px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.point{padding:20px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.point strong{display:block;font-family:Sora;font-size:16px;margin-bottom:6px}
+.point span{color:var(--muted);font-size:14.5px}
+
+.faq{max-width:780px;margin:0 auto;display:grid;gap:14px}
+details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--cyan);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+
+.cta{padding:0 0 96px}
+.cta-box{border-radius:28px;padding:60px 48px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(34,211,238,.25),transparent 70%),linear-gradient(135deg,#123a8a,#0B1B3F);border:1px solid rgba(34,211,238,.25)}
+.cta-box h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.cta-box p{color:var(--muted);font-size:18px;max-width:580px;margin:0 auto 30px}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.foot .brand{font-size:18px;color:var(--text)}
+.foot .brand img{width:34px;height:34px;border-radius:10px}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+@media (max-width:960px){
+  .hero-grid,.why{grid-template-columns:1fr}
+  .hero-art img{max-width:240px}
+  .why-img{padding:28px}.why-img img{max-width:220px}
+  .services{grid-template-columns:1fr 1fr}
+  .card.featured{grid-column:span 2}
+  .steps{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--ink);padding:20px 24px;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .nav .btn{display:none}
+}
+@media (max-width:620px){
+  section{padding:72px 0}
+  .hero{padding:50px 0 70px}
+  .services,.steps,.points{grid-template-columns:1fr}
+  .card.featured{grid-column:auto}
+  .cta-box{padding:44px 24px}
+  .hero-ctas .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="img/fox-512.webp" alt="Mascote BlueFox IA">BlueFox <span>IA</span></a>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#por-que">Por que a BlueFox</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary wa-link" href="#">Fale com a gente</a>
+    <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill"><i></i>Tecnologia e IA para negócios</div>
+      <h1>Seu negócio mais <span class="grad-text">esperto</span> no digital.</h1>
+      <p class="lead">Criamos sites, agentes de IA que atendem os seus clientes, posts para o Instagram e anúncios que trazem gente nova. Tudo para impulsionar negócios pequenos e grandes, num só lugar.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary wa-link" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.93-4.67-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>
+          Quero crescer no digital
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="tags"><span>Sites</span><span>Agentes de IA</span><span>Social media</span><span>Tráfego pago</span><span>Automações</span></div>
+    </div>
+    <div class="hero-art"><img src="img/fox-hero.webp" alt="Raposa azul, mascote da BlueFox IA" width="620" height="700"></div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Tudo o que o seu negócio precisa para <span class="grad-text">vender mais</span></h2>
+      <p>Você escolhe um serviço ou monta um pacote completo. A gente cuida da parte técnica, você cuida do seu negócio.</p>
+    </div>
+    <div class="services">
+      <article class="card featured">
+        <span class="badge">Mais procurado</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <h3>Criação de sites</h3>
+        <p>Sites modernos, rápidos e bonitos no celular, feitos para o seu negócio aparecer no Google e transformar visitas em clientes.</p>
+        <ul>
+          <li>Prévia do design antes de fechar</li>
+          <li>Botão direto para o seu WhatsApp</li>
+          <li>Pronto para aparecer no Google</li>
+          <li>Domínio próprio opcional (.com.br)</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+        <h3>Agentes autônomos de IA</h3>
+        <p>Um atendente com inteligência artificial que responde os seus clientes no WhatsApp a qualquer hora, tira dúvidas e encaminha pedidos.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
+        <h3>Social media</h3>
+        <p>Posts, carrosséis e conteúdos para o Instagram com a cara da sua marca, para você aparecer com frequência e ser lembrado.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Gestão de tráfego</h3>
+        <p>Anúncios no Instagram, Facebook e Google mostrados para quem tem mais chance de comprar de você, com acompanhamento dos resultados.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>Automações com IA</h3>
+        <p>Tarefas repetitivas feitas no automático: respostas, organização de pedidos, lembretes e muito mais, para sobrar tempo para o que importa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Simples, rápido e <span class="grad-text">sem complicação</span></h2>
+      <p>Você não precisa entender de tecnologia. A gente explica tudo em linguagem simples.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Conversa</h3><p>Você conta pelo WhatsApp como é o seu negócio e o que quer alcançar.</p></div>
+      <div class="step"><h3>Proposta e prévia</h3><p>Mostramos uma proposta clara e, no caso de sites, uma prévia do design.</p></div>
+      <div class="step"><h3>Criação</h3><p>Colocamos tudo no ar com as suas informações, fotos e ajustes.</p></div>
+      <div class="step"><h3>Acompanhamento</h3><p>Seguimos junto: mudanças, novos posts, anúncios e melhorias.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="por-que">
+  <div class="wrap why">
+    <div class="why-img"><img src="img/fox-hero.webp" alt="Mascote BlueFox IA" width="620" height="700" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">Por que a BlueFox IA</div>
+      <h2>Esperta como uma raposa. <span class="grad-text">Rápida como a IA.</span></h2>
+      <p>Usamos inteligência artificial nos bastidores para entregar mais rápido e com preço justo, sem perder o atendimento próximo e humano.</p>
+      <div class="points">
+        <div class="point"><strong>Tudo num só lugar</strong><span>Site, IA, redes sociais e anúncios trabalhando juntos.</span></div>
+        <div class="point"><strong>Linguagem simples</strong><span>Sem termos técnicos. Você entende o que está pagando.</span></div>
+        <div class="point"><strong>Para qualquer tamanho</strong><span>Do pequeno comércio do bairro à empresa maior.</span></div>
+        <div class="point"><strong>Atendimento online</strong><span>Atendemos negócios de todo o Brasil.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2>Ficou alguma <span class="grad-text">pergunta?</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Preciso ter um domínio (.com.br) para ter um site?</summary><p>Não. O seu site pode ir ao ar em um endereço gratuito. Se quiser um domínio próprio, como seunegocio.com.br, a gente cuida do registro para você (o domínio tem um custo anual à parte).</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do serviço e do tamanho do projeto. Fale com a gente pelo WhatsApp e mandamos um orçamento sem compromisso.</p></details>
+      <details><summary>Quanto tempo demora?</summary><p>Combinamos o prazo antes de começar, de acordo com o que o seu negócio precisa.</p></details>
+      <details><summary>O que é um agente de IA?</summary><p>É um assistente virtual com inteligência artificial que conversa com os seus clientes, responde dúvidas e organiza pedidos, mesmo quando você não está disponível.</p></details>
+      <details><summary>Vocês atendem fora de Fortaleza?</summary><p>Sim. Todo o atendimento é online, então atendemos negócios de qualquer lugar do Brasil.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Bora colocar o seu negócio <span class="grad-text">no próximo nível?</span></h2>
+      <p>Chama a BlueFox IA no WhatsApp e conta o que você precisa. O orçamento é sem compromisso.</p>
+      <a class="btn btn-primary wa-link" href="#">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#" class="brand"><img src="img/fox-512.webp" alt="">BlueFox <span>IA</span></a>
+    <div>Fortaleza, CE · Atendimento em todo o Brasil</div>
+    <div>© <span id="ano">2026</span> BlueFox IA</div>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="#" aria-label="Fale com a BlueFox IA no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.93-4.67-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>
+</a>
+
+<script>
+  var WA = "https://wa.me/558596284102?text=" + encodeURIComponent("Olá! Vim pelo site da BlueFox IA e quero saber mais.");
+  document.querySelectorAll(".wa-link").forEach(function(a){ a.href = WA; a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+  document.querySelectorAll("#menu a").forEach(function(a){ a.addEventListener("click", function(){ document.getElementById("menu").classList.remove("open"); }); });
+</script>
+</body>
+</html>

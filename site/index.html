@@ -497,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa8-" + (small ? "mobile" : "desktop") + ".mp4";
+    var url = "img/raposa/raposa8-" + (small ? "mobile" : "desktop") + ".mp4?v=3"; // v: muda quando o vídeo muda (evita cache antigo)
     function use(src){
       slots.forEach(function(s){
         s.v.src = src; s.v.load();

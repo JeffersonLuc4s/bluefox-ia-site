@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   (function(){
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
-    var PER = 40, SEG = [45, 57, 40, 43, 57, 76, 48, 28], FPS = 24;
+    var PER = 40, SEG = [38, 50, 36, 38, 48, 70, 44, 24], FPS = 24;
     var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
@@ -548,7 +548,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=1"; // v: muda quando o vídeo muda (evita cache antigo)
+    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=2"; // v: muda quando o vídeo muda (evita cache antigo)
     function use(src){
       slots.forEach(function(s){
         s.v.src = src; s.v.load();

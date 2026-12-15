@@ -64,6 +64,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,21,48,.82);backdrop-f
 body{overflow-x:hidden}
 .hero-art::before{content:"";position:absolute;inset:12% 14%;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.25),transparent 65%);filter:blur(30px)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* raposa animada do topo */
+.fox-stage{position:relative;width:100%;max-width:420px;aspect-ratio:520/640;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:foxIn 1.1s cubic-bezier(.2,1.4,.4,1) both .15s}
+.fox-stage .fox-body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fox-head{position:absolute;left:24.04%;top:1.6%;width:51.92%;perspective:700px;z-index:2}
+.fox-head img{display:block;width:100%;height:auto;max-width:none;animation:none;filter:drop-shadow(0 18px 40px rgba(30,107,255,.5));transform-origin:50% 88%;will-change:transform}
+.fox-tail{transform-origin:330px 560px;animation:tail 3.2s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.fox-breath{transform-origin:260px 600px;animation:breath 4s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.988)}}
+.fox-stage.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-34px) scale(.97,1.04)}80%{transform:translateY(0) scale(1.03,.97)}100%{transform:none}}
+@keyframes foxIn{0%{opacity:0;transform:translateY(60px) scale(.8)}100%{opacity:1;transform:none}}
+.fox-ring{position:absolute;left:50%;top:44%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(34,211,238,.25);box-shadow:0 0 60px rgba(34,211,238,.18) inset;animation:ring 4s ease-out infinite;pointer-events:none}
+.fox-ring.r2{animation-delay:2s}
+@keyframes ring{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 24px rgba(34,211,238,.6);animation:spark 5s ease-in-out infinite;pointer-events:none}
+.spark.s1{left:6%;top:30%}.spark.s2{right:4%;top:18%;animation-delay:1.3s;width:5px;height:5px}.spark.s3{left:14%;top:72%;animation-delay:2.4s;width:5px;height:5px}.spark.s4{right:10%;top:62%;animation-delay:3.4s}
+@keyframes spark{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-22px);opacity:1}}
+.hero-grid>div:first-child>*{animation:fadeUp .8s ease both}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:.1s}.hero-grid>div:first-child>*:nth-child(3){animation-delay:.2s}.hero-grid>div:first-child>*:nth-child(4){animation-delay:.3s}.hero-grid>div:first-child>*:nth-child(5){animation-delay:.4s}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+.still .fox-stage,.still .hero-grid>div:first-child>*{animation:none!important}
+@media (prefers-reduced-motion:reduce){.fox-stage,.fox-tail,.fox-breath,.fox-ring,.spark,.hero-grid>div:first-child>*{animation:none!important}}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
 .tags span{font-size:13px;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03)}
 
@@ -128,6 +152,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 @media (max-width:960px){
   .hero-grid,.why{grid-template-columns:1fr}
   .hero-art img{max-width:240px}
+  .fox-stage{max-width:290px}
+  .hero-art{order:-1;margin-bottom:-10px}
   .why-img{padding:28px}.why-img img{max-width:220px}
   .services{grid-template-columns:1fr 1fr}
   .card.featured{grid-column:span 2}
@@ -139,7 +165,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 }
 @media (max-width:620px){
   section{padding:72px 0}
-  .hero{padding:50px 0 70px}
+  .hero{padding:24px 0 70px}
+  .fox-stage{max-width:190px}
   .services,.steps,.points{grid-template-columns:1fr}
   .card.featured{grid-column:auto}
   .cta-box{padding:44px 24px}
@@ -181,7 +208,44 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       </div>
       <div class="tags"><span>Sites</span><span>Agentes de IA</span><span>Social media</span><span>Tráfego pago</span><span>Automações</span></div>
     </div>
-    <div class="hero-art"><img src="img/fox-hero.webp" alt="Raposa azul, mascote da BlueFox IA" width="620" height="700"></div>
+    <div class="hero-art">
+      <div class="fox-stage" id="fox" role="img" aria-label="Raposa azul sentada, mascote da BlueFox IA">
+        <span class="fox-ring"></span><span class="fox-ring r2"></span>
+        <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+        <svg class="fox-body" viewBox="0 0 520 640" aria-hidden="true">
+          <defs>
+            <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9BFF"/><stop offset="1" stop-color="#1259E0"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0E4FCC"/><stop offset=".55" stop-color="#1E7BFF"/><stop offset="1" stop-color="#3FB4FF"/></linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9E8FF"/></linearGradient>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36A8FF"/><stop offset="1" stop-color="#1767EA"/></linearGradient>
+            <filter id="fBlur"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <ellipse cx="260" cy="606" rx="190" ry="15" fill="#020817" opacity=".55" filter="url(#fBlur)"/>
+          <g class="fox-tail">
+            <path d="M318 562C385 580 478 556 494 468C506 400 478 338 438 300C452 352 442 394 410 418C392 434 362 452 334 474Z" fill="url(#gT)"/>
+            <path d="M410 418C440 396 452 352 438 300C470 336 488 380 486 432C472 480 440 520 380 548C420 510 430 460 410 418Z" fill="#5BC6FF" opacity=".35"/>
+            <path d="M438 300C462 322 480 350 488 384C472 374 456 370 440 374C447 351 447 326 438 300Z" fill="url(#gC)"/>
+          </g>
+          <g class="fox-breath">
+            <path d="M205 235L315 235L350 330L395 470L380 596L140 596L125 470L170 330Z" fill="url(#gB)"/>
+            <path d="M170 330L205 235L226 330L182 470L125 470Z" fill="#0B4BC4" opacity=".45"/>
+            <path d="M350 330L315 235L294 330L338 470L395 470Z" fill="#6CCBFF" opacity=".28"/>
+            <path d="M125 470C108 522 118 580 150 598L216 598L216 500C190 470 152 456 125 470Z" fill="#0D4FD0"/>
+            <path d="M395 470C412 522 402 580 370 598L304 598L304 500C330 470 368 456 395 470Z" fill="#1A6CF0"/>
+            <path d="M212 245L308 245L330 330L300 405L288 398L278 425L268 412L260 442L252 412L242 425L232 398L220 405L190 330Z" fill="url(#gC)"/>
+            <path d="M260 245L308 245L330 330L300 405L288 398L278 425L268 412L260 442Z" fill="#A9D8FF" opacity=".35"/>
+            <path d="M214 402L252 408L250 586L210 586Z" fill="url(#gL)"/>
+            <path d="M268 408L306 402L310 586L270 586Z" fill="url(#gL)"/>
+            <path d="M214 402L232 405L228 586L210 586Z" fill="#0E52D6" opacity=".35"/>
+            <path d="M288 405L306 402L310 586L292 586Z" fill="#7FD3FF" opacity=".25"/>
+            <ellipse cx="229" cy="590" rx="29" ry="12" fill="#E3F3FF"/>
+            <ellipse cx="291" cy="590" rx="29" ry="12" fill="#E3F3FF"/>
+            <path d="M221 584v10M237 584v10M283 584v10M299 584v10" stroke="#7FB6E8" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="fox-head"><img id="foxHead" src="img/fox-hero.webp" alt="" width="620" height="700"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -306,6 +370,43 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   document.querySelectorAll(".wa-link").forEach(function(a){ a.href = WA; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("ano").textContent = new Date().getFullYear();
   document.querySelectorAll("#menu a").forEach(function(a){ a.addEventListener("click", function(){ document.getElementById("menu").classList.remove("open"); }); });
+
+  // Raposa: a cabeça acompanha o mouse (ou o dedo no celular)
+  (function(){
+    var stage = document.getElementById("fox"), head = document.getElementById("foxHead");
+    if (!stage || !head) return;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var tx = 0, ty = 0, x = 0, y = 0, lastMove = 0, start = performance.now();
+    var test = /[?&]olhar=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
+    if (test) document.documentElement.classList.add("still");
+    function clamp(v){ return Math.max(-1, Math.min(1, v)); }
+    function aim(px, py){
+      var r = head.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+      tx = clamp((px - cx) / (window.innerWidth * .45));
+      ty = clamp((py - cy) / (window.innerHeight * .5));
+      lastMove = performance.now();
+    }
+    window.addEventListener("pointermove", function(e){ aim(e.clientX, e.clientY); }, {passive:true});
+    window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
+    stage.addEventListener("click", function(){
+      stage.classList.remove("hop"); void stage.offsetWidth; stage.classList.add("hop");
+    });
+    stage.addEventListener("animationend", function(e){ if (e.animationName === "hop") stage.classList.remove("hop"); });
+    function frame(now){
+      if (test) { tx = +test[1]; ty = +test[2]; }
+      else if (now - lastMove > 2500) {
+        // parado: olha em volta devagar
+        var t = (now - start) / 1000;
+        tx = Math.sin(t * .7) * .55; ty = Math.sin(t * 1.1) * .25 - .1;
+      }
+      var k = test ? 1 : .08;
+      x += (tx - x) * k; y += (ty - y) * k;
+      head.style.transform = "translate(" + (x * 10).toFixed(2) + "px," + (y * 6).toFixed(2) + "px) rotateY(" + (x * 24).toFixed(2) + "deg) rotateX(" + (-y * 16).toFixed(2) + "deg) rotateZ(" + (x * 7).toFixed(2) + "deg)";
+      requestAnimationFrame(frame);
+    }
+    if (!calm || test) requestAnimationFrame(frame);
+  })();
 </script>
 </body>
 </html>

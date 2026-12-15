@@ -3,3 +3,6 @@ previews/
 .wrangler/
 node_modules/
 *.log
+*.blend1
+3d/out-*/p_*.png
+3d/out-*/v_*.png

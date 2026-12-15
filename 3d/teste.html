@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BlueFox 3D - teste</title>
+<style>
+  html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 40%,#13254a,#060b18 70%);overflow:hidden;font-family:system-ui,sans-serif;color:#cfe0ff}
+  canvas{display:block}
+  #info{position:fixed;left:16px;bottom:12px;font-size:13px;opacity:.7}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js",
+"three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="info">BlueFox 3D (teste) - mexa o mouse</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
+camera.position.set(0, 0.55, 2.6);
+camera.lookAt(0, 0.5, 0);
+scene.add(new THREE.HemisphereLight(0xeef3ff, 0x34405e, 2.4));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(0.6, 1.8, 3.0); scene.add(key);
+const rim = new THREE.DirectionalLight(0x6fb6ff, 1.5); rim.position.set(-2, 1.5, -2); scene.add(rim);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+// mouse target, -1..1 relative to the fox's head on screen
+const q = new URLSearchParams(location.search).get("olhar");
+const target = new THREE.Vector2(0, 0), look = new THREE.Vector2(0, 0);
+const headScreen = new THREE.Vector3();
+let fixed = false;
+if (q) { const [x, y] = q.split(",").map(Number); target.set(x, y); look.copy(target); fixed = true; }
+addEventListener("pointermove", (e) => {
+  if (fixed) return;
+  const hx = (headScreen.x * 0.5 + 0.5) * innerWidth, hy = (-headScreen.y * 0.5 + 0.5) * innerHeight;
+  const r = Math.min(innerWidth, innerHeight) * 0.45;
+  target.set(THREE.MathUtils.clamp((e.clientX - hx) / r, -1, 1), THREE.MathUtils.clamp(-(e.clientY - hy) / r, -1, 1));
+});
+
+const YAW = 0.75, PITCH_UP = 0.28, PITCH_DOWN = 0.38; // radians
+let neck, head, restNeck, restHead;
+const tmpQ = new THREE.Quaternion(), parQ = new THREE.Quaternion(), dq = new THREE.Quaternion(), eul = new THREE.Euler();
+
+function aim(bone, restWorld, yaw, pitch) {
+  eul.set(pitch, yaw, 0, "YXZ"); dq.setFromEuler(eul);
+  tmpQ.copy(dq).multiply(restWorld);
+  bone.parent.getWorldQuaternion(parQ);
+  bone.quaternion.copy(parQ.invert().multiply(tmpQ));
+  bone.updateMatrixWorld(true);
+}
+
+new GLTFLoader().load("out-v1/bluefox.glb", (g) => {
+  scene.add(g.scene);
+  g.scene.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; if (o.material) o.material.roughness = 0.85; } });
+  neck = g.scene.getObjectByName("neck"); head = g.scene.getObjectByName("head");
+  g.scene.updateMatrixWorld(true);
+  restNeck = neck.getWorldQuaternion(new THREE.Quaternion());
+  restHead = head.getWorldQuaternion(new THREE.Quaternion());
+  document.body.dataset.ready = "1";
+});
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (head) {
+    look.lerp(target, 1 - Math.exp(-dt * 7));      // smooth follow
+    const yaw = look.x * YAW;
+    const pitch = -(look.y > 0 ? look.y * PITCH_UP : look.y * PITCH_DOWN);
+    aim(neck, restNeck, yaw * 0.35, pitch * 0.35);
+    aim(head, restHead, yaw, pitch);
+    head.getWorldPosition(headScreen); headScreen.project(camera);
+  }
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

@@ -376,7 +376,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     var stage = document.getElementById("fox"), head = document.getElementById("foxHead");
     if (!stage || !head) return;
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var tx = 0, ty = 0, x = 0, y = 0, lastMove = 0, start = performance.now();
+    var tx = 0, ty = 0, x = 0, y = 0, lastMove = 0, mouse = false, prev = performance.now(), start = prev;
     var test = /[?&]olhar=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
     if (test) document.documentElement.classList.add("still");
     function clamp(v){ return Math.max(-1, Math.min(1, v)); }
@@ -387,7 +387,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       ty = clamp((py - cy) / (window.innerHeight * .5));
       lastMove = performance.now();
     }
-    window.addEventListener("pointermove", function(e){ aim(e.clientX, e.clientY); }, {passive:true});
+    window.addEventListener("pointermove", function(e){ mouse = e.pointerType === "mouse"; aim(e.clientX, e.clientY); }, {passive:true});
+    document.documentElement.addEventListener("mouseleave", function(){ mouse = false; });
     window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
     stage.addEventListener("click", function(){
       stage.classList.remove("hop"); void stage.offsetWidth; stage.classList.add("hop");
@@ -395,12 +396,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     stage.addEventListener("animationend", function(e){ if (e.animationName === "hop") stage.classList.remove("hop"); });
     function frame(now){
       if (test) { tx = +test[1]; ty = +test[2]; }
-      else if (now - lastMove > 2500) {
+      else if (!mouse && now - lastMove > 2500) {
         // parado: olha em volta devagar
         var t = (now - start) / 1000;
         tx = Math.sin(t * .7) * .55; ty = Math.sin(t * 1.1) * .25 - .1;
       }
-      var k = test ? 1 : .08;
+      var dt = Math.min(100, now - prev); prev = now;
+      var k = test ? 1 : 1 - Math.pow(.92, dt / 16.7);
       x += (tx - x) * k; y += (ty - y) * k;
       head.style.transform = "translate(" + (x * 10).toFixed(2) + "px," + (y * 6).toFixed(2) + "px) rotateY(" + (x * 24).toFixed(2) + "deg) rotateX(" + (-y * 16).toFixed(2) + "deg) rotateZ(" + (x * 7).toFixed(2) + "deg)";
       requestAnimationFrame(frame);

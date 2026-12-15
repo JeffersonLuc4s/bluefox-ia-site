@@ -346,10 +346,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   (function(){
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
-    var FRAMES = 123, CENTER = 55, FPS = 24;
+    var RAYS = 4, PER = 40, FRAMES = 1 + RAYS * PER, FPS = 24;
     var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var test = /[?&]olhar=(-?[\d.]+)/.exec(location.search);
+    // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
+    var test = /[?&]olhar=(-?[\d.]+)(?:,(-?[\d.]+))?/.exec(location.search);
     if (test) document.documentElement.classList.add("still");
     stage.addEventListener("click", function(){ stage.classList.remove("hop"); void stage.offsetWidth; stage.classList.add("hop"); });
     stage.addEventListener("animationend", function(e){ if (e.animationName === "hop") stage.classList.remove("hop"); });
@@ -408,35 +409,58 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     video.addEventListener("error", function(){ seeking = false; pending = null; });
     new ResizeObserver(function(){ draw(); }).observe(canvas);
 
-    // posição alvo da cabeça: -1 (olha para a esquerda) até 1 (olha para a direita)
-    var target = 0, x = 0, cur = CENTER, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
-    function aim(px){
-      var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, dx = px - cx;
-      var room = dx < 0 ? cx : window.innerWidth - cx; // espaço até a borda daquele lado
-      target = Math.max(-1, Math.min(1, dx / Math.max(80, room * .8)));
+    // O vídeo guarda "raios": quadro 0 = olhando para frente; depois, para cada
+    // direção (direita, cima, esquerda, baixo), PER quadros indo do centro até o fim do giro.
+    // alvo: tx (-1 esquerda .. 1 direita) e ty (-1 baixo .. 1 cima)
+    var tx = 0, ty = 0, ray = 0, rad = 0, cur = 0, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
+    function aim(px, py){
+      var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, hy = r.top + r.height * .3; // altura da cabeça
+      var dx = px - cx, dy = hy - py;
+      var roomX = dx < 0 ? cx : window.innerWidth - cx, roomY = dy > 0 ? hy : window.innerHeight - hy; // espaço até a borda
+      tx = Math.max(-1, Math.min(1, dx / Math.max(80, roomX * .8)));
+      ty = Math.max(-1, Math.min(1, dy / Math.max(80, roomY * .8)));
       lastMove = performance.now();
     }
-    window.addEventListener("pointermove", function(e){ mouse = e.pointerType === "mouse"; aim(e.clientX); }, {passive:true});
+    window.addEventListener("pointermove", function(e){ mouse = e.pointerType === "mouse"; aim(e.clientX, e.clientY); }, {passive:true});
     document.documentElement.addEventListener("mouseleave", function(){ mouse = false; });
-    window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX); }, {passive:true});
-    function frameOf(v){ return CENTER + (v < 0 ? v * CENTER : v * (FRAMES - 1 - CENTER)); }
+    window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
+    if (test) { tx = Math.max(-1, Math.min(1, +test[1])); ty = Math.max(-1, Math.min(1, +(test[2] || 0))); }
+    var STEP = 2 * Math.PI / RAYS;
+    function wrap(a){ while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+    function want(){ // direção e intensidade desejadas, com folga para não ficar trocando de direção
+      var m = Math.min(1, Math.hypot(tx, ty)), a = Math.atan2(ty, tx);
+      if (m < .04) return {ray: ray, rad: 0};
+      var k = ((Math.round(a / STEP) % RAYS) + RAYS) % RAYS;
+      if (k !== ray && Math.abs(wrap(a - ray * STEP)) < STEP * .5 + .15) k = ray;
+      return {ray: k, rad: m * Math.max(0, Math.cos(wrap(a - k * STEP)))};
+    }
+    function frameOf(k, v){ var f = Math.round(v * PER); return f < 1 ? 0 : 1 + k * PER + Math.min(PER, f) - 1; }
     function tick(now){
-      if (test) target = Math.max(-1, Math.min(1, +test[1]));
-      else if (!mouse && now - lastMove > 2500) {
+      if (!test && !mouse && now - lastMove > 2500) {
         // parado: olha em volta devagar, com pausas olhando para frente
-        var t = (now - start) / 1000;
-        target = Math.sin(t * .45) * Math.max(0, Math.sin(t * .23)) * .9;
+        var t = (now - start) / 1000, p = Math.max(0, Math.sin(t * .23));
+        tx = Math.sin(t * .45) * p * .9; ty = Math.sin(t * .31) * p * .7;
       }
       // proteção: se uma busca de quadro travar, libera e tenta de novo
-      if (seeking && now - seekAt > 600) { seeking = false; shown = -1; }
-      var dt = Math.min(100, now - prev); prev = now;
-      x += (target - x) * (test ? 1 : 1 - Math.pow(.9, dt / 16.7));
-      cur = frameOf(x);
+      // (aparelho lento ainda buscando: espera mais antes de tentar de novo)
+      if (seeking && now - seekAt > (video.seeking ? 2500 : 500)) { seeking = false; shown = -1; }
+      var dt = Math.min(100, now - prev), w = want(); prev = now;
+      if (test) { ray = w.ray; rad = w.rad; }
+      else {
+        var k = 1 - Math.pow(.9, dt / 16.7);
+        if (w.ray === ray) rad += (w.rad - rad) * k;
+        else { // troca de direção: a cabeça volta perto do centro e segue para o outro lado
+          var near = Math.abs(((w.ray - ray) % RAYS + RAYS) % RAYS - RAYS / 2) === RAYS / 2 - 1;
+          rad += (0 - rad) * Math.max(k, .12);
+          if (rad < (near ? (RAYS >= 8 ? .35 : .15) : .05)) ray = w.ray;
+        }
+      }
+      cur = frameOf(ray, rad);
       render(cur);
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa-" + (small ? "mobile" : "desktop") + ".mp4";
+    var url = "img/raposa/raposa360-" + (small ? "mobile" : "desktop") + ".mp4";
     function use(src){
       video.src = src; video.load();
       var p = video.play(); if (p && p.then) p.then(function(){ video.pause(); }, function(){});

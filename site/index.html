@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   (function(){
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
-    var RAYS = 8, PER = 40, FPS = 24;
+    var RAYS = 16, PER = 40, FPS = 24;
     var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     new ResizeObserver(function(){ dirty = true; }).observe(canvas);
 
     // O vídeo guarda "raios": quadro 0 = olhando para frente; depois, para cada uma das
-    // 8 direções (direita, diagonal cima-direita, cima, ... em volta), PER quadros do centro até o fim do giro.
+    // 16 direções (direita, um pouco acima, diagonal cima-direita, ... em volta), PER quadros do centro até o fim do giro.
     // alvo: tx (-1 esquerda .. 1 direita) e ty (-1 baixo .. 1 cima)
     var tx = 0, ty = 0, sx = 0, sy = 0, ray = 0, fade = null, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
     function aim(px, py){
@@ -479,7 +479,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       }
       var pos = posOf(ray), fa, fb, mix;
       if (fade) {
-        fade.t = Math.min(1, fade.t + dt / 160);
+        fade.t = Math.min(1, fade.t + dt / 220); // troca de direção dissolve em 220 ms
         fa = fade.from; fb = idx(ray, Math.round(pos)); mix = ease(fade.t);
         if (fade.t >= 1) fade = null;
       } else {
@@ -497,7 +497,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa8-" + (small ? "mobile" : "desktop") + ".mp4?v=3"; // v: muda quando o vídeo muda (evita cache antigo)
+    var url = "img/raposa/raposa16-" + (small ? "mobile" : "desktop") + ".mp4?v=1"; // v: muda quando o vídeo muda (evita cache antigo)
     function use(src){
       slots.forEach(function(s){
         s.v.src = src; s.v.load();

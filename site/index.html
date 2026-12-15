@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   (function(){
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
-    var RAYS = 4, PER = 40, FRAMES = 1 + RAYS * PER, FPS = 24;
+    var RAYS = 8, PER = 40, FPS = 24;
     var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
@@ -358,12 +358,14 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 
     var gl = canvas.getContext("webgl", {alpha:true, antialias:false, premultipliedAlpha:true, preserveDrawingBuffer:false});
     if (!gl) return; // sem WebGL: fica a imagem parada
+    // Duas imagens (quadros vizinhos) recortadas do verde e misturadas: o giro fica contínuo, sem degraus.
     var VS = "attribute vec2 aP;varying vec2 vT;void main(){vT=(aP+1.0)*0.5;gl_Position=vec4(aP,0.0,1.0);}";
-    var FS = "precision mediump float;varying vec2 vT;uniform sampler2D uTex;uniform vec3 uKey;uniform float uSim,uSmooth,uDs,uDe,uSs,uSe,uSpill;" +
+    var FS = "precision mediump float;varying vec2 vT;uniform sampler2D uA,uB;uniform float uW;uniform vec3 uKey;uniform float uSim,uSmooth,uDs,uDe,uSs,uSe,uSpill;" +
       "vec2 ch(vec3 c){float l=dot(c,vec3(0.299,0.587,0.114));return vec2(c.b-l,c.r-l);}" +
-      "void main(){vec4 s=texture2D(uTex,vT);float d=distance(ch(s.rgb),ch(uKey));float da=smoothstep(uSim,uSim+max(0.0001,uSmooth),d);" +
+      "vec4 key(vec4 s){float d=distance(ch(s.rgb),ch(uKey));float da=smoothstep(uSim,uSim+max(0.0001,uSmooth),d);" +
       "vec3 c=s.rgb;float dom=c.g-max(c.r,c.b);float a=min(da,1.0-smoothstep(uDs,uDe,dom));" +
-      "float sm=clamp(max(smoothstep(uSs,uSe,dom),(1.0-a)*uSpill),0.0,1.0);c.g=mix(c.g,max(c.r,c.b),sm);gl_FragColor=vec4(c*a,a);}";
+      "float sm=clamp(max(smoothstep(uSs,uSe,dom),(1.0-a)*uSpill),0.0,1.0);c.g=mix(c.g,max(c.r,c.b),sm);return vec4(c*a,a);}" +
+      "void main(){gl_FragColor=mix(key(texture2D(uA,vT)),key(texture2D(uB,vT)),uW);}";
     function sh(t, src){ var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
     var prog;
     try {
@@ -374,45 +376,69 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
     var aP = gl.getAttribLocation(prog, "aP"); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
-    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
     function u(n){ return gl.getUniformLocation(prog, n); }
     gl.uniform3f(u("uKey"), KEY.color[0]/255, KEY.color[1]/255, KEY.color[2]/255);
     gl.uniform1f(u("uSim"), KEY.similarity); gl.uniform1f(u("uSmooth"), KEY.smoothness);
     gl.uniform1f(u("uDs"), KEY.domStart); gl.uniform1f(u("uDe"), KEY.domEnd);
     gl.uniform1f(u("uSs"), KEY.spillStart); gl.uniform1f(u("uSe"), KEY.spillEnd); gl.uniform1f(u("uSpill"), KEY.spill);
+    gl.uniform1i(u("uA"), 0); gl.uniform1i(u("uB"), 1);
+    var uW = u("uW");
 
-    var lost = false, seeking = false, seekAt = 0, pending = null, shown = -1;
+    // dois "leitores" do mesmo vídeo, cada um segurando um quadro numa textura
+    var video2 = video.cloneNode(); video2.removeAttribute("id"); stage.appendChild(video2);
+    var slots = [video, video2].map(function(v, i){
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0,0]));
+      return {v: v, i: i, tex: t, have: -1, want: -1, busy: false, at: 0, goal: -1};
+    });
+    var lost = false, dirty = true, drawn = "";
     canvas.addEventListener("webglcontextlost", function(e){ e.preventDefault(); lost = true; stage.classList.remove("live"); });
-    function draw(){
-      if (lost || video.readyState < 2) return;
+    function upload(s){
+      if (lost || s.v.readyState < 2) return;
+      gl.activeTexture(gl.TEXTURE0 + s.i); gl.bindTexture(gl.TEXTURE_2D, s.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s.v);
+      s.have = s.goal; dirty = true;
+    }
+    function timeOf(f){ return f / FPS + .5 / FPS; }
+    function pump(s){
+      var v = s.v;
+      if (s.busy || s.want < 0 || s.want === s.have || !(v.duration > 0)) return;
+      var t = Math.min(timeOf(s.want), v.duration - .5 / FPS);
+      s.goal = s.want;
+      if (Math.abs(v.currentTime - t) < .5 / FPS && v.readyState >= 2) { upload(s); return; }
+      s.busy = true; s.at = performance.now(); v.currentTime = t;
+    }
+    function ask(s, f){ s.want = f; pump(s); }
+    slots.forEach(function(s){
+      s.v.addEventListener("seeked", function(){ s.busy = false; upload(s); pump(s); });
+      s.v.addEventListener("loadeddata", function(){ s.v.pause(); s.have = -1; s.busy = false; pump(s); });
+      s.v.addEventListener("error", function(){ s.busy = false; });
+    });
+    function draw(w){
+      if (lost) return;
+      var a = slots[0], b = slots[1];
+      if (a.have < 0 && b.have < 0) return;
+      if (a.have < 0) w = 1; else if (b.have < 0) w = 0;
       var r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
-      var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+      var cw = Math.max(1, Math.round(r.width * dpr)), chh = Math.max(1, Math.round(r.height * dpr));
+      var sig = a.have + "|" + b.have + "|" + w.toFixed(3) + "|" + cw + "x" + chh;
+      if (!dirty && sig === drawn) return;
+      dirty = false; drawn = sig;
+      if (canvas.width !== cw || canvas.height !== chh) { canvas.width = cw; canvas.height = chh; }
+      gl.viewport(0, 0, cw, chh); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uW, w);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!stage.classList.contains("live")) stage.classList.add("live");
     }
-    function flush(){
-      if (seeking || pending === null || !(video.duration > 0)) return;
-      var f = pending; pending = null;
-      var t = Math.min(f / FPS + .5 / FPS, video.duration - .5 / FPS);
-      if (Math.abs(video.currentTime - t) < .5 / FPS) { draw(); return; }
-      seeking = true; seekAt = performance.now(); video.currentTime = t;
-    }
-    function render(f){ f = Math.round(Math.max(0, Math.min(FRAMES - 1, f))); if (f === shown) return; shown = f; pending = f; flush(); }
-    video.addEventListener("seeked", function(){ seeking = false; draw(); flush(); });
-    video.addEventListener("loadeddata", function(){ video.pause(); shown = -1; render(cur); });
-    video.addEventListener("error", function(){ seeking = false; pending = null; });
-    new ResizeObserver(function(){ draw(); }).observe(canvas);
+    new ResizeObserver(function(){ dirty = true; }).observe(canvas);
 
-    // O vídeo guarda "raios": quadro 0 = olhando para frente; depois, para cada
-    // direção (direita, cima, esquerda, baixo), PER quadros indo do centro até o fim do giro.
+    // O vídeo guarda "raios": quadro 0 = olhando para frente; depois, para cada uma das
+    // 8 direções (direita, diagonal cima-direita, cima, ... em volta), PER quadros do centro até o fim do giro.
     // alvo: tx (-1 esquerda .. 1 direita) e ty (-1 baixo .. 1 cima)
-    var tx = 0, ty = 0, ray = 0, rad = 0, cur = 0, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
+    var tx = 0, ty = 0, ray = 0, rad = 0, fade = null, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
     function aim(px, py){
       var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, hy = r.top + r.height * .3; // altura da cabeça
       var dx = px - cx, dy = hy - py;
@@ -431,10 +457,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       var m = Math.min(1, Math.hypot(tx, ty)), a = Math.atan2(ty, tx);
       if (m < .04) return {ray: ray, rad: 0};
       var k = ((Math.round(a / STEP) % RAYS) + RAYS) % RAYS;
-      if (k !== ray && Math.abs(wrap(a - ray * STEP)) < STEP * .5 + .15) k = ray;
+      if (k !== ray && Math.abs(wrap(a - ray * STEP)) < STEP * .5 + .12) k = ray;
       return {ray: k, rad: m * Math.max(0, Math.cos(wrap(a - k * STEP)))};
     }
-    function frameOf(k, v){ var f = Math.round(v * PER); return f < 1 ? 0 : 1 + k * PER + Math.min(PER, f) - 1; }
+    function idx(k, i){ return i <= 0 ? 0 : 1 + k * PER + Math.min(PER, i) - 1; }
+    function ease(t){ return t * t * (3 - 2 * t); }
     function tick(now){
       if (!test && !mouse && now - lastMove > 2500) {
         // parado: olha em volta devagar, com pausas olhando para frente
@@ -442,28 +469,45 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
         tx = Math.sin(t * .45) * p * .9; ty = Math.sin(t * .31) * p * .7;
       }
       // proteção: se uma busca de quadro travar, libera e tenta de novo
-      // (aparelho lento ainda buscando: espera mais antes de tentar de novo)
-      if (seeking && now - seekAt > (video.seeking ? 2500 : 500)) { seeking = false; shown = -1; }
+      slots.forEach(function(s){ if (s.busy && now - s.at > (s.v.seeking ? 2500 : 500)) { s.busy = false; s.have = -1; pump(s); } });
       var dt = Math.min(100, now - prev), w = want(); prev = now;
-      if (test) { ray = w.ray; rad = w.rad; }
+      if (test) { ray = w.ray; rad = w.rad; fade = null; }
       else {
         var k = 1 - Math.pow(.9, dt / 16.7);
-        if (w.ray === ray) rad += (w.rad - rad) * k;
-        else { // troca de direção: a cabeça volta perto do centro e segue para o outro lado
-          var near = Math.abs(((w.ray - ray) % RAYS + RAYS) % RAYS - RAYS / 2) === RAYS / 2 - 1;
-          rad += (0 - rad) * Math.max(k, .12);
-          if (rad < (near ? (RAYS >= 8 ? .35 : .15) : .05)) ray = w.ray;
+        if (w.ray !== ray && !fade) {
+          var d = Math.abs(((w.ray - ray) % RAYS + RAYS) % RAYS); d = Math.min(d, RAYS - d);
+          // direção vizinha: troca com um esmaecer curto; direção longe: passa perto do centro antes
+          if (d > 1) rad += (0 - rad) * Math.max(k, .12);
+          if (d === 1 || rad < .12) { fade = {from: idx(ray, Math.round(rad * PER)), t: 0}; ray = w.ray; }
         }
+        if (w.ray === ray) rad += (w.rad - rad) * k;
       }
-      cur = frameOf(ray, rad);
-      render(cur);
+      var pos = Math.max(0, Math.min(PER, rad * PER)), fa, fb, mix;
+      if (fade) {
+        fade.t = Math.min(1, fade.t + dt / 140);
+        fa = fade.from; fb = idx(ray, Math.round(pos)); mix = ease(fade.t);
+        if (fade.t >= 1) fade = null;
+      } else {
+        var i0 = Math.floor(pos); fa = idx(ray, i0); fb = idx(ray, i0 + 1); mix = pos - i0;
+        if (i0 >= PER) { fb = fa; mix = 0; }
+      }
+      // qual leitor fica com qual quadro: aproveita o que já está carregado
+      var A = slots[0], B = slots[1];
+      function holds(s, f){ return s.have === f || s.want === f; }
+      if (!(holds(A, fa) || holds(B, fb)) && (holds(A, fb) || holds(B, fa))) { var x = fa; fa = fb; fb = x; mix = 1 - mix; }
+      if (mix < .01 || fa === fb) { ask(A, fa); mix = 0; }
+      else if (mix > .99) { ask(B, fb); mix = 1; }
+      else { ask(A, fa); ask(B, fb); }
+      draw(mix);
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa360-" + (small ? "mobile" : "desktop") + ".mp4";
+    var url = "img/raposa/raposa8-" + (small ? "mobile" : "desktop") + ".mp4";
     function use(src){
-      video.src = src; video.load();
-      var p = video.play(); if (p && p.then) p.then(function(){ video.pause(); }, function(){});
+      slots.forEach(function(s){
+        s.v.src = src; s.v.load();
+        var p = s.v.play(); if (p && p.then) p.then(function(){ s.v.pause(); }, function(){});
+      });
     }
     // baixa o vídeo inteiro antes: assim dá para pular para qualquer quadro,
     // mesmo quando o servidor não deixa buscar pedaços do arquivo

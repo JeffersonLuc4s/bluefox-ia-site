@@ -47,12 +47,14 @@ const headScreen = new THREE.Vector3();
 let fixedAng = null;
 if (P.get("olhar")) { const [x, y] = P.get("olhar").split(",").map(Number); target.set(x, y); look.copy(target); }
 if (P.get("ang")) fixedAng = P.get("ang").split(",").map((d) => THREE.MathUtils.degToRad(+d));
-addEventListener("pointermove", (e) => {
+addEventListener("pointermove", (e) => pointAt(e.clientX, e.clientY));
+function pointAt(cx, cy) {
   if (P.get("olhar") || fixedAng) return;
+  const e = { clientX: cx, clientY: cy };
   const hx = (headScreen.x * 0.5 + 0.5) * innerWidth, hy = (-headScreen.y * 0.5 + 0.5) * innerHeight;
   const r = Math.min(innerWidth, innerHeight) * 0.45;
   target.set(THREE.MathUtils.clamp((e.clientX - hx) / r, -1, 1), THREE.MathUtils.clamp(-(e.clientY - hy) / r, -1, 1));
-});
+}
 
 // limits come from the angles measured on the video clips (fit.json)
 let YAW = 0.9, UP = 0.45, DOWN = 0.35, SHARE = 0.35;
@@ -147,9 +149,12 @@ new GLTFLoader().load(DIR + "/bluefox.glb", (g) => {
 });
 
 const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => { try { frame(); } catch (e) { window.__err = String(e.stack || e); } });
-function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+// ?rec=1: no live loop; a recorder calls __step(dt, mouseX, mouseY) once per
+// video frame, so the clip plays at true speed however slow the capture is
+if (P.get("rec")) window.__step = (dt, x, y) => { pointAt(x, y); frame(dt); };
+else renderer.setAnimationLoop(() => { try { frame(); } catch (e) { window.__err = String(e.stack || e); } });
+function frame(stepDt) {
+  const dt = stepDt ?? Math.min(clock.getDelta(), 0.05);
   if (head) {
     let yaw, pitch, roll = 0;
     if (fixedAng) { [yaw, pitch, roll = 0] = fixedAng; }

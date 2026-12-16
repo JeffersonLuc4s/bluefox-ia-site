@@ -155,6 +155,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .mascot .fox-stage{max-width:none}
 .mascot .fox-poster,.mascot .fox-canvas{filter:drop-shadow(0 6px 16px rgba(30,107,255,.55))}
 .mascot .fox-stage::after{filter:blur(5px)}
+.mascot.mirror .fox-poster,.mascot.mirror .fox-canvas{transform:scaleX(-1)} /* espelhada: o lado mais suave olha para o site */
 .fox-hi{position:absolute;right:86%;bottom:64%;white-space:nowrap;background:#fff;color:#0A1530;font-weight:600;font-size:14px;padding:9px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.9);transform-origin:right bottom;transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none;z-index:2}
 .mascot.hi .fox-hi{opacity:1;transform:none}
 .mascot.open .fox-hi{opacity:0}
@@ -348,7 +349,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   </div>
 </footer>
 
-<div class="mascot" id="mascot">
+<div class="mascot mirror" id="mascot">
   <div class="fox-hi" aria-hidden="true">Em que posso ajudar?</div>
   <div class="fox-stage" id="fox" role="button" tabindex="0" aria-label="Abrir conversa com o mascote da BlueFox IA" aria-controls="foxChat" aria-expanded="false">
     <img class="fox-poster" id="foxPoster" src="img/raposa/raposa-poster.webp?v=2" alt="" width="560" height="888">
@@ -496,10 +497,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     // depois um anel que liga o fim de cada raio ao próximo (a cabeça dando a volta de 360 graus).
     // A cabeça anda por esse mapa sempre de um quadro para o vizinho: nunca pula nem mistura vídeos diferentes.
     // alvo: tx (-1 esquerda .. 1 direita) e ty (-1 baixo .. 1 cima)
+    var MIRROR = !!document.querySelector(".mascot.mirror");
     var tx = 0, ty = 0, sx = 0, sy = 0, lastMove = -1e9, mouse = false, prev = performance.now(), start = prev;
     function aim(px, py){
       var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, hy = r.top + r.height * .3; // altura da cabeça
-      var dx = px - cx, dy = hy - py;
+      // a imagem está espelhada (CSS .mascot): o lado em que ela vira mais suave fica virado para o site
+      var dx = (px - cx) * (MIRROR ? -1 : 1), dy = hy - py;
       // a raposa fica no canto: a distância de referência é o lado com mais espaço (a tela toda para a esquerda e para cima)
       var roomX = Math.max(cx, window.innerWidth - cx), roomY = Math.max(hy, window.innerHeight - hy);
       tx = Math.max(-1, Math.min(1, dx / Math.max(120, roomX * .6)));

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BlueFox 3D v2 - teste</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1630;overflow:hidden;font-family:system-ui,sans-serif;color:#cfe0ff}
+  canvas{display:block}
+  #info{position:fixed;left:16px;bottom:12px;font-size:13px;opacity:.7}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js",
+"three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="info">BlueFox 3D v2 (teste) - mexa o mouse</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const P = new URLSearchParams(location.search);
+const DIR = P.get("dir") || "out-v2";
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+if (P.get("bg")) scene.background = new THREE.Color(P.get("bg"));
+
+// orthographic front camera: the texture was projected from the front, so
+// with the head straight the fox looks exactly like the video frame
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 20);
+camera.position.set(0, 0.5, 5); camera.lookAt(0, 0.5, 0);
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  const a = innerWidth / innerHeight, h = 0.62;
+  camera.left = -h * a; camera.right = h * a; camera.top = h; camera.bottom = -h;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+const target = new THREE.Vector2(0, 0), look = new THREE.Vector2(0, 0);
+const headScreen = new THREE.Vector3();
+let fixedAng = null;
+if (P.get("olhar")) { const [x, y] = P.get("olhar").split(",").map(Number); target.set(x, y); look.copy(target); }
+if (P.get("ang")) fixedAng = P.get("ang").split(",").map((d) => THREE.MathUtils.degToRad(+d));
+addEventListener("pointermove", (e) => {
+  if (P.get("olhar") || fixedAng) return;
+  const hx = (headScreen.x * 0.5 + 0.5) * innerWidth, hy = (-headScreen.y * 0.5 + 0.5) * innerHeight;
+  const r = Math.min(innerWidth, innerHeight) * 0.45;
+  target.set(THREE.MathUtils.clamp((e.clientX - hx) / r, -1, 1), THREE.MathUtils.clamp(-(e.clientY - hy) / r, -1, 1));
+});
+
+// limits come from the angles measured on the video clips (fit.json)
+let YAW = 0.9, UP = 0.45, DOWN = 0.35, SHARE = 0.35;
+// one texture per filmed angle: near an angle of the video the fox wears the
+// paint taken from that exact frame; in between the paints cross-fade
+const VIEWS = [];                       // {yaw, pitch, roll, tex}
+const MAXV = 8;
+const uni = { uW: { value: new Array(MAXV + 1).fill(0) }, uT: { value: [] } };
+uni.uW.value[0] = 1;
+let fitReady, baseMap = null;
+let neck, head, restNeck, restHead;
+const tmpQ = new THREE.Quaternion(), parQ = new THREE.Quaternion(), dq = new THREE.Quaternion(), eul = new THREE.Euler();
+function aim(bone, restWorld, yaw, pitch, roll = 0) {
+  eul.set(pitch, yaw, -roll, "YXZ");   // Blender roll axis points away from the camera
+  dq.setFromEuler(eul);
+  tmpQ.copy(dq).multiply(restWorld);
+  bone.parent.getWorldQuaternion(parQ);
+  bone.quaternion.copy(parQ.invert().multiply(tmpQ));
+  bone.updateMatrixWorld(true);
+}
+fitReady = fetch(DIR + "/fit.json").then((r) => r.json()).then((f) => {
+  const a = f.angles_deg, d = THREE.MathUtils.degToRad;
+  YAW = d((Math.abs(a.r[0]) + Math.abs(a.l[0])) / 2);
+  UP = d(Math.abs(a.cima[1])); DOWN = d(Math.abs(a.baixo[1])); SHARE = f.neck_share;
+  if (P.get("multi") === "0") return;
+  const tl = new THREE.TextureLoader();
+  for (const [v, file] of Object.entries(f.view_textures || {}).slice(0, MAXV)) {
+    const t = tl.load(DIR + "/" + file);
+    t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    VIEWS.push({ name: v, yaw: d(a[v][0]), pitch: d(a[v][1]), roll: d(a[v][2] || 0), tex: t });
+  }
+}).catch(() => {});
+
+// which paint to wear: the one of the nearest filmed angle (the front (0,0)
+// uses the main texture). Mixing two paints at once shows two pairs of eyes,
+// so the fox wears one paint and swaps with a short fade when the head
+// crosses to another angle's zone (a little margin stops flicker at borders)
+const FORCE = P.get("tex");
+let cur = 0;
+const shown = new Array(MAXV + 1).fill(0); shown[0] = 1;
+const pickView = (yaw, pitch) => {
+  const pts = [{ name: "centro", yaw: 0, pitch: 0, roll: 0 }, ...VIEWS];
+  if (FORCE) { const k = pts.findIndex((v) => v.name === FORCE); if (k >= 0) return { k, pts }; }
+  // the front paint is the cleanest, so it keeps a slightly bigger zone
+  const dist = pts.map((v, i) => Math.hypot(yaw - v.yaw, (pitch - v.pitch) * 1.4) * (i === 0 ? 0.8 : 1));
+  let k = dist.indexOf(Math.min(...dist));
+  if (k !== cur && dist[k] > dist[cur] - THREE.MathUtils.degToRad(3)) k = cur;
+  return { k, pts };
+};
+// head tilt measured on each clip, blended smoothly by distance (no ghosting
+// here: it only moves the head a little)
+const rollAt = (yaw, pitch) => {
+  let s = 0, n = 0;
+  for (const v of VIEWS) {
+    const dd = Math.hypot(yaw - v.yaw, pitch - v.pitch), w = Math.exp(-Math.pow(dd / 0.35, 2));
+    s += v.roll * w; n += w;
+  }
+  return s / (n + Math.exp(-Math.pow(Math.hypot(yaw, pitch) / 0.35, 2)) + 1e-6);
+};
+
+new GLTFLoader().load(DIR + "/bluefox.glb", (g) => {
+  scene.add(g.scene);
+  g.scene.traverse((o) => {
+    if (o.isMesh) {
+      o.frustumCulled = false;
+      // the drawing already has its own light and outlines: show it as drawn
+      const m = new THREE.MeshBasicMaterial({ map: o.material.map });
+      baseMap = o.material.map;
+      fitReady.then(() => {
+        if (!VIEWS.length) return;
+        uni.uT.value = VIEWS.map((v) => v.tex);
+        m.onBeforeCompile = (sh) => {
+          sh.uniforms.uW = uni.uW; sh.uniforms.uT = uni.uT;
+          sh.fragmentShader = sh.fragmentShader
+            .replace("#include <map_pars_fragment>", "#include <map_pars_fragment>\nuniform float uW[" + (VIEWS.length + 1) + "];\nuniform sampler2D uT[" + VIEWS.length + "];")
+            .replace("#include <map_fragment>", [
+              "vec4 sampledDiffuseColor = texture2D( map, vMapUv ) * uW[0];",
+              ...VIEWS.map((_, i) => "sampledDiffuseColor += texture2D( uT[" + i + "], vMapUv ) * uW[" + (i + 1) + "];"),
+              "diffuseColor *= sampledDiffuseColor;"].join("\n"));
+        };
+        m.needsUpdate = true;
+      });
+      o.material = m;
+    }
+  });
+  neck = g.scene.getObjectByName("neck"); head = g.scene.getObjectByName("head");
+  g.scene.updateMatrixWorld(true);
+  restNeck = neck.getWorldQuaternion(new THREE.Quaternion());
+  restHead = head.getWorldQuaternion(new THREE.Quaternion());
+  window.__fox = { neck, head, uni, scene: g.scene };
+  document.body.dataset.ready = "1";
+});
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => { try { frame(); } catch (e) { window.__err = String(e.stack || e); } });
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (head) {
+    let yaw, pitch, roll = 0;
+    if (fixedAng) { [yaw, pitch, roll = 0] = fixedAng; }
+    else {
+      look.lerp(target, P.get("olhar") ? 1 : 1 - Math.exp(-dt * 7));
+      yaw = look.x * YAW;
+      pitch = look.y > 0 ? -look.y * UP : -look.y * DOWN;
+    }
+    const pk = pickView(yaw, pitch);
+    cur = pk.k;
+    const f = fixedAng ? 1 : 1 - Math.exp(-dt * 20);
+    for (let i = 0; i < shown.length; i++) {
+      shown[i] += ((i === cur ? 1 : 0) - shown[i]) * f;
+      uni.uW.value[i] = shown[i];
+    }
+    if (!fixedAng || fixedAng.length < 3) roll = rollAt(yaw, pitch);
+    aim(neck, restNeck, yaw * SHARE, pitch * SHARE, roll * SHARE);
+    aim(head, restHead, yaw, pitch, roll);
+    head.getWorldPosition(headScreen); headScreen.project(camera);
+  }
+  renderer.render(scene, camera);
+}
+</script>
+</body>
+</html>

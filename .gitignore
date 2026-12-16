@@ -6,3 +6,15 @@ node_modules/
 *.blend1
 3d/out-*/p_*.png
 3d/out-*/v_*.png
+# 3D: test runs kept only on disk (the chosen version is out-mv3 + gen3/mv_3.glb)
+3d/out-dbg/
+3d/out-h1/
+3d/out-h1b/
+3d/out-mv1/
+3d/out-mv2/
+3d/gen2/
+3d/gen3/mv_1.glb
+3d/gen3/mv_2.glb
+3d/ref/_pair.b64
+3d/ref/_pair.txt
+3d/ref/mv/_v.jpg

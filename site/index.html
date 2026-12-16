@@ -522,7 +522,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       // proteção: se uma busca de quadro travar, libera e tenta de novo
       slots.forEach(function(s){ if (s.busy && now - s.at > (s.v.seeking ? 2500 : 500)) { s.busy = false; s.have = -1; pump(s); } });
       var dt = Math.min(100, now - prev); prev = now;
-      var k = test ? 1 : 1 - Math.exp(-dt / 90);
+      var k = test ? 1 : 1 - Math.exp(-dt / 40);
       sx += (tx - sx) * k; sy += (ty - sy) * k;
       var t = target(), D = dists(t);
       if (test) { pos = {e: t.e, x: t.x}; }
@@ -530,9 +530,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
         // escolhe o sentido; só inverte quando o outro caminho for bem mais curto (evita vai-e-volta)
         var cf = cost(pos.e, pos.x, dir, t, D), cb = cost(pos.e, pos.x, -dir, t, D);
         if (cb < cf - 6 || (cb < cf && vel < 8)) { dir = -dir; cf = cb; }
-        // velocidade: acelera e freia suave; no máximo 80 quadros por segundo
-        var want = Math.min(80, cf * 5);
-        vel += (want - vel) * (1 - Math.exp(-dt / 140));
+        // velocidade: acelera e freia suave; no máximo 240 quadros por segundo (vira de frente pro lado em ~0,25 s)
+        var want = Math.min(240, cf * 12);
+        vel += (want - vel) * (1 - Math.exp(-dt / 60));
         walk(vel * dt / 1000, t, D);
       }
       var i0 = Math.floor(pos.x + 1e-6), fa = frameAt(pos.e, i0), fb = frameAt(pos.e, i0 + 1), mix = pos.x - i0;

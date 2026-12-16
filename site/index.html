@@ -211,7 +211,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       <div class="fox-stage" id="fox" role="img" aria-label="Raposa azul sentada, mascote da BlueFox IA">
         <span class="fox-ring"></span><span class="fox-ring r2"></span>
         <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
-        <img class="fox-poster" id="foxPoster" src="img/raposa/raposa-poster.webp" alt="" width="560" height="888" fetchpriority="high">
+        <img class="fox-poster" id="foxPoster" src="img/raposa/raposa-poster.webp?v=2" alt="" width="560" height="888" fetchpriority="high">
         <canvas class="fox-canvas" id="foxCanvas" aria-hidden="true"></canvas>
         <video class="motion-source" id="foxVideo" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       </div>
@@ -347,7 +347,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
     var PER = 40, SEG = [38, 50, 36, 38, 48, 70, 44, 24], MID = 20, SIN = [36, 46, 23, 22, 35, 37, 37, 26], FPS = 24;
-    var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
     var test = /[?&]olhar=(-?[\d.]+)(?:,(-?[\d.]+))?/.exec(location.search);
@@ -358,14 +357,15 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 
     var gl = canvas.getContext("webgl", {alpha:true, antialias:false, premultipliedAlpha:true, preserveDrawingBuffer:false});
     if (!gl) return; // sem WebGL: fica a imagem parada
-    // Duas imagens (quadros vizinhos) recortadas do verde e misturadas: o giro fica contínuo, sem degraus.
+    // Duas imagens (quadros vizinhos) misturadas: o giro fica contínuo, sem degraus.
     var VS = "attribute vec2 aP;varying vec2 vT;void main(){vT=(aP+1.0)*0.5;gl_Position=vec4(aP,0.0,1.0);}";
-    var FS = "precision mediump float;varying vec2 vT;uniform sampler2D uA,uB;uniform float uW;uniform vec3 uKey;uniform float uSim,uSmooth,uDs,uDe,uSs,uSe,uSpill;" +
-      "vec2 ch(vec3 c){float l=dot(c,vec3(0.299,0.587,0.114));return vec2(c.b-l,c.r-l);}" +
-      "vec4 key(vec4 s){float d=distance(ch(s.rgb),ch(uKey));float da=smoothstep(uSim,uSim+max(0.0001,uSmooth),d);" +
-      "vec3 c=s.rgb;float dom=c.g-max(c.r,c.b);float a=min(da,1.0-smoothstep(uDs,uDe,dom));" +
-      "float sm=clamp(max(smoothstep(uSs,uSe,dom),(1.0-a)*uSpill),0.0,1.0);c.g=mix(c.g,max(c.r,c.b),sm);return vec4(c*a,a);}" +
-      "void main(){gl_FragColor=mix(key(texture2D(uA,vT)),key(texture2D(uB,vT)),uW);}";
+    // O vídeo tem duas metades: em cima a cor, embaixo a máscara (branco = raposa, preto = transparente).
+    // A máscara foi feita antes, a partir das imagens sem perda e com os furos tapados: o site não recorta verde nenhum.
+    // O smoothstep tira o ruído da compressão (cinza quase branco vira branco, quase preto vira preto).
+    var FS = "precision mediump float;varying vec2 vT;uniform sampler2D uA,uB;uniform float uW;" +
+      "vec4 px(sampler2D t){vec3 c=texture2D(t,vec2(vT.x,max(0.5015,0.5+vT.y*0.5))).rgb;" +
+      "float a=smoothstep(0.08,0.92,texture2D(t,vec2(vT.x,min(0.4985,vT.y*0.5))).g);return vec4(c*a,a);}" +
+      "void main(){gl_FragColor=mix(px(uA),px(uB),uW);}";
     function sh(t, src){ var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
     var prog;
     try {
@@ -378,10 +378,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     var aP = gl.getAttribLocation(prog, "aP"); gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
     function u(n){ return gl.getUniformLocation(prog, n); }
-    gl.uniform3f(u("uKey"), KEY.color[0]/255, KEY.color[1]/255, KEY.color[2]/255);
-    gl.uniform1f(u("uSim"), KEY.similarity); gl.uniform1f(u("uSmooth"), KEY.smoothness);
-    gl.uniform1f(u("uDs"), KEY.domStart); gl.uniform1f(u("uDe"), KEY.domEnd);
-    gl.uniform1f(u("uSs"), KEY.spillStart); gl.uniform1f(u("uSe"), KEY.spillEnd); gl.uniform1f(u("uSpill"), KEY.spill);
     gl.uniform1i(u("uA"), 0); gl.uniform1i(u("uB"), 1);
     var uW = u("uW");
 
@@ -559,7 +555,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=3"; // v: muda quando o vídeo muda (evita cache antigo)
+    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=4"; // v: muda quando o vídeo muda (evita cache antigo)
     function use(src){
       slots.forEach(function(s){
         s.v.src = src; s.v.load();

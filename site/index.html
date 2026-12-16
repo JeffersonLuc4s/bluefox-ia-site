@@ -444,9 +444,11 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     function aim(px, py){
       var r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, hy = r.top + r.height * .3; // altura da cabeça
       var dx = px - cx, dy = hy - py;
-      var roomX = dx < 0 ? cx : window.innerWidth - cx, roomY = dy > 0 ? hy : window.innerHeight - hy; // espaço até a borda
-      tx = Math.max(-1, Math.min(1, dx / Math.max(80, roomX * .8)));
-      ty = Math.max(-1, Math.min(1, dy / Math.max(80, roomY * .8)));
+      // mesma distância para os dois lados (a do lado mais curto): esquerda e direita viram igual,
+      // senão o lado com mais espaço fica muito tempo na "zona do meio" trocando de direção
+      var roomX = Math.min(cx, window.innerWidth - cx), roomY = Math.min(hy, window.innerHeight - hy);
+      tx = Math.max(-1, Math.min(1, dx / Math.max(120, roomX * .8)));
+      ty = Math.max(-1, Math.min(1, dy / Math.max(120, roomY * .8)));
       lastMove = performance.now();
     }
     window.addEventListener("pointermove", function(e){ mouse = e.pointerType === "mouse"; aim(e.clientX, e.clientY); }, {passive:true});

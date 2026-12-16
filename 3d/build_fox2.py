@@ -27,7 +27,13 @@ YAW_FIX = float(argv[3]) if len(argv) > 3 else 0.0
 FACES = int(argv[4]) if len(argv) > 4 else 60000
 os.makedirs(OUT, exist_ok=True)
 NECK_SHARE = 0.35
-LM_OK = float(os.environ.get("LM_OK", 14))  # side frames paint only if their pose fit is good (px)
+LM_OK = float(os.environ.get("LM_OK", 14))
+# TURN=1: one paint for the whole fox, from one consistent character sheet
+# (front video frame + profile + back made from it), instead of the video's
+# head-turn frames, which do not agree with each other
+TURN = os.environ.get("TURN") == "1"
+TSHARP = float(os.environ.get("TSHARP", 24)); TBONUS = float(os.environ.get("TBONUS", 0.1))
+REF_DIR = os.environ.get("REF_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref", "mv"))  # side frames paint only if their pose fit is good (px)
 VIEWS = ["centro", "r", "l", "cima", "baixo", "ur", "ul", "dr", "dl"]
 report = {}
 
@@ -265,9 +271,14 @@ for v, (yaw, pitch, roll) in angles.items():
     # best view wins, softly: weight grows fast with how straight the view
     # looks at the surface; the front frame gets a head start so the face
     # seen from the front is exactly the drawing (no ghost eyes)
-    if v == "centro":
+    if v == "centro" and TURN:
+        F_CENTRO = face * vis
+        w = np.exp(TSHARP * (face - 1 + TBONUS)) * (face > 0.02) * vis * math.exp(SHARP)   # front leads, profiles take the grazing sides
+    elif v == "centro":
         F_CENTRO = face * vis
         w = np.exp(SHARP * 1.2) * (face > 0.02) * vis       # the front frame owns all it sees
+    elif TURN:
+        w = np.zeros(N)
     else:
         good = report.get(v, {}).get("lm_err_px", 99) <= LM_OK
         own = np.clip((0.55 - F_CENTRO) / 0.30, 0, 1) if good else (F_CENTRO < 0.02).astype(float)
@@ -293,6 +304,74 @@ for v in angles:
         SRCV[v] = (g, False)
         put_attrs(v, W_[g][MIRJ], O_[g][MIRJ], UV_[g][MIRJ])
 
+# ---------------- 5a. character sheet views (whole body turned) ----------------
+REFS = []
+def fit_ref(px, yaw0):
+    h, w = px.shape[:2]
+    m = px[::F, ::F, 3] > 0.5
+    ys_, xs_ = np.where(m)
+    def spl(p, A_, bx, bz):
+        u = (A_ * p[:, 0] + bx) / F; v = (-A_ * p[:, 2] + bz) / F
+        mm = np.zeros((h // F, w // F), bool)
+        ui, vi = np.round(u).astype(int), np.round(v).astype(int)
+        ok = (ui >= 0) & (ui < w // F) & (vi >= 0) & (vi < h // F)
+        mm[vi[ok], ui[ok]] = True
+        for _ in range(2):
+            mm = mm | np.roll(mm, 1, 0) | np.roll(mm, -1, 0) | np.roll(mm, 1, 1) | np.roll(mm, -1, 1)
+        return mm & np.roll(mm, 1, 0) & np.roll(mm, -1, 0) & np.roll(mm, 1, 1) & np.roll(mm, -1, 1)
+    best = (0,)
+    for yd in range(-12, 13, 4):
+        R = rot(yaw0 + math.radians(yd), 0)
+        p = co @ R.T
+        A_ = (ys_.max() - ys_.min()) * F / (p[:, 2].max() - p[:, 2].min())
+        bx_ = (xs_.min() + xs_.max()) / 2 * F - A_ * (p[:, 0].min() + p[:, 0].max()) / 2
+        bz_ = ys_.max() * F + A_ * p[:, 2].min()
+        b = (0, A_, bx_, bz_)
+        for sr, tr in [(0.06, 24), (0.02, 8), (0.006, 3)]:
+            A1, bx1, bz1 = b[1:]
+            for A2 in np.linspace(A1 * (1 - sr), A1 * (1 + sr), 5):
+                for bx in np.linspace(bx1 - tr, bx1 + tr, 5):
+                    for bz in np.linspace(bz1 - tr, bz1 + tr, 5):
+                        sc = iou(spl(p, A2, bx, bz), m)
+                        if sc > b[0]:
+                            b = (sc, A2, bx, bz)
+        if b[0] > best[0]:
+            best = b + (yaw0 + math.radians(yd),)
+    return best
+if TURN:
+    lp = load_rgba(os.path.join(REF_DIR, "left.png"))[1]
+    bp = load_rgba(os.path.join(REF_DIR, "back.png"))[1]
+    # name, pixels, body yaw (nose to screen-left = -90), paint only above this height
+    for name, px, yaw0, zmin in (("side_l", lp, -math.pi / 2, None), ("side_r", lp[:, ::-1].copy(), math.pi / 2, 0.42),
+                                 ("back", bp, math.pi, None), ("back_f", bp[:, ::-1].copy(), math.pi, None)):
+        sc, Ar, bxr, bzr, yr = fit_ref(px, yaw0)
+        print("REF %-6s yaw %6.1f iou %.3f" % (name, math.degrees(yr), sc))
+        report["ref_" + name] = {"yaw": round(math.degrees(yr), 1), "iou": round(float(sc), 4)}
+        REFS.append([name, px, Ar, bxr, bzr, yr, zmin, sc])
+    # the back sheet: keep whichever way round fits the tail
+    bk = [r for r in REFS if r[0].startswith("back")]
+    REFS = [r for r in REFS if not r[0].startswith("back")] + [max(bk, key=lambda r: r[7])]
+    for name, px, Ar, bxr, bzr, yr, zmin, sc in REFS:
+        hh, ww = px.shape[:2]
+        img = bpy.data.images.new("ref_" + name, ww, hh, alpha=True)
+        img.pixels.foreach_set(px[::-1].ravel().astype(np.float32)); img.pack()
+        frames[name] = (img, px); SRCV[name] = (name, False)
+        R = rot(yr, 0)
+        p, n = co @ R.T, nrm @ R.T
+        face = np.clip(n @ C, 0, 1)
+        bvh = BVHTree.FromPolygons([tuple(x) for x in p], polys)
+        vis = np.zeros(N)
+        for i in np.nonzero(face > 0.05)[0]:
+            hit = bvh.ray_cast(Vector(p[i]) + Vector(C) * 2e-3, Vector(C), 3.0)
+            vis[i] = 0.0 if hit[0] is not None else 1.0
+        w = np.exp(TSHARP * (face - 1)) * (face > 0.15) * vis
+        if zmin is not None:
+            w *= smooth(zmin - 0.04, zmin + 0.04, co[:, 2])
+        u = (Ar * p[:, 0] + bxr) / ww
+        vv = 1 - (-Ar * p[:, 2] + bzr) / hh
+        put_attrs(name, w, None, np.stack([u, vv, np.zeros(N)], 1))
+PAINT = list(angles) + [r[0] for r in REFS]
+
 # bake UV atlas
 bake_uv = me.uv_layers.new(name="bake")
 me.uv_layers.active = bake_uv
@@ -312,7 +391,7 @@ def node(t, **kw):
         setattr(n, k, val)
     return n
 sum_c = sum_w = None
-for i, v in enumerate(angles):
+for i, v in enumerate(PAINT):
     uvn = node("ShaderNodeAttribute", attribute_name="p_" + v, attribute_type="GEOMETRY")
     tex = node("ShaderNodeTexImage", image=frames[SRCV[v][0]][0], extension="CLIP", interpolation="Cubic")
     lk.new(uvn.outputs["Vector"], tex.inputs[0])
@@ -356,7 +435,7 @@ print("BAKED")
 VIEWIMG = {}
 VIEW_RES = int(os.environ.get("VIEW_RES", 2048))
 for v in angles:
-    if v == "centro":
+    if v == "centro" or TURN:
         continue
     vm = bpy.data.materials.new("view_" + v); vm.use_nodes = True
     vt = vm.node_tree; [vt.nodes.remove(x) for x in list(vt.nodes)]
@@ -387,6 +466,8 @@ for v in angles:
 for x in list(me.uv_layers):
     if x.name != "bake":
         me.uv_layers.remove(x)
+for r_ in REFS:
+    me.attributes.remove(me.attributes["w_" + r_[0]]); me.attributes.remove(me.attributes["p_" + r_[0]])
 for v in angles:
     if v != "centro":
         me.attributes.remove(me.attributes["o_" + v])

@@ -351,6 +351,9 @@ if TURN:
     # the back sheet: keep whichever way round fits the tail
     bk = [r for r in REFS if r[0].startswith("back")]
     REFS = [r for r in REFS if not r[0].startswith("back")] + [max(bk, key=lambda r: r[7])]
+    # nose tip and eye centre measured on ref/mv/left.png (1024 px)
+    REF_LM = {"side_l": ((272.1, 352.4), (357.1, 294.5))}
+    REF_LM["side_r"] = tuple((lp.shape[1] - x, y) for x, y in REF_LM["side_l"])
     for name, px, Ar, bxr, bzr, yr, zmin, sc in REFS:
         hh, ww = px.shape[:2]
         img = bpy.data.images.new("ref_" + name, ww, hh, alpha=True)
@@ -367,9 +370,38 @@ if TURN:
         w = np.exp(TSHARP * (face - 1)) * (face > 0.15) * vis
         if zmin is not None:
             w *= smooth(zmin - 0.04, zmin + 0.04, co[:, 2])
-        u = (Ar * p[:, 0] + bxr) / ww
-        vv = 1 - (-Ar * p[:, 2] + bzr) / hh
+        ux, vy = Ar * p[:, 0] + bxr, -Ar * p[:, 2] + bzr
+        if name in REF_LM:
+            # pin the drawn eye and nose onto the model's own eye and nose
+            # (the ones the front paint uses), so the head has one set of eyes
+            pl = L3 @ R.T
+            eye = 1 + int(np.argmin(pl[1:, 1]))
+            src = [complex(Ar * pl[k, 0] + bxr, -Ar * pl[k, 2] + bzr) for k in (0, eye)]
+            dst = [complex(*q) for q in REF_LM[name]]
+            sa = (dst[1] - dst[0]) / (src[1] - src[0]); sb = dst[0] - sa * src[0]
+            print("REF %s head pin: scale %.3f turn %.1f deg shift %.1f px" % (name, abs(sa), math.degrees(np.angle(sa)), abs(sa * src[0] + sb - src[0])))
+            hz = sa * (ux + 1j * vy) + sb
+            ux = ux * (1 - W_HEAD) + hz.real * W_HEAD; vy = vy * (1 - W_HEAD) + hz.imag * W_HEAD
+        u = ux / ww
+        vv = 1 - vy / hh
         put_attrs(name, w, None, np.stack([u, vv, np.zeros(N)], 1))
+if TURN:
+    # underside of the jaw: no drawing looks at it, and the front frame only
+    # smears its smile across it, so paint it with the chin's own white fur
+    fx, fy = LM["centro"]["nose"]; cp = frames["centro"][1]
+    box = cp[int(fy) + 25:int(fy) + 130, int(fx) - 70:int(fx) + 70]
+    lum = box[..., :3] @ np.array([0.3, 0.59, 0.11])
+    col = np.median(box[(lum > 0.75) & (box[..., 3] > 0.5)][:, :3], 0)
+    print("CHIN colour", col.round(3))
+    img = bpy.data.images.new("ref_chin", 4, 4, alpha=True)
+    img.pixels.foreach_set(np.tile(np.r_[col, 1.0], 16).astype(np.float32)); img.pack()
+    frames["chin"] = (img, None); SRCV["chin"] = ("chin", False)
+    ey = L3[1:, 1].mean(); ny = L3[0, 1]
+    down = np.clip(-nrm[:, 2], 0, 1)
+    jaw = smooth(0.4, 0.8, W_HEAD) * (co[:, 2] < L3[0, 2]) * smooth(ey + (ey - ny) * 0.9, ey + (ey - ny) * 0.5, co[:, 1])
+    w = np.exp(TSHARP * (down - 1 + 0.1)) * jaw * smooth(0.55, 0.8, down) * smooth(0.3, 0.12, np.clip(nrm @ C, 0, 1))
+    put_attrs("chin", w, None, np.tile([0.5, 0.5, 0.0], (N, 1)))
+    REFS.append(["chin"])
 PAINT = list(angles) + [r[0] for r in REFS]
 
 # bake UV atlas

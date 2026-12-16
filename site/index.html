@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   (function(){
     var stage = document.getElementById("fox"), canvas = document.getElementById("foxCanvas"), video = document.getElementById("foxVideo");
     if (!stage || !canvas || !video) return;
-    var PER = 40, SEG = [38, 50, 36, 38, 48, 70, 44, 24], FPS = 24;
+    var PER = 40, SEG = [38, 50, 36, 38, 48, 70, 44, 24], MID = 20, SIN = [36, 46, 23, 22, 35, 37, 37, 26], FPS = 24;
     var KEY = {color:[7,240,14], similarity:.12, smoothness:.06, domStart:0, domEnd:.12, spillStart:-.005, spillEnd:.06, spill:1};
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // teste: ?olhar=x,y (x: -1 esquerda .. 1 direita; y: -1 baixo .. 1 cima)
@@ -455,25 +455,32 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     document.documentElement.addEventListener("mouseleave", function(){ mouse = false; });
     window.addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, {passive:true});
     if (test) { tx = Math.max(-1, Math.min(1, +test[1])); ty = Math.max(-1, Math.min(1, +(test[2] || 0))); }
-    // Mapa: ponto 0 = centro; ponto 1+k = fim do raio k. Trilhas 0..7 = raios (centro -> fim), 8..15 = anel (fim k -> fim k+1).
-    var STEP = Math.PI / 4, RING0 = 1 + 8 * PER, E = [], ADJ = [[], [], [], [], [], [], [], [], []];
-    for (var q = 0, base = RING0; q < 16; q++) {
-      var ed = q < 8 ? {a: 0, b: 1 + q, len: PER, k: q, ring: false} : {a: 1 + (q - 8), b: 1 + (q - 7) % 8, len: SEG[q - 8] + 1, k: q - 8, ring: true, first: base};
-      if (ed.ring) base += SEG[q - 8];
-      E.push(ed); ADJ[ed.a].push(q); ADJ[ed.b].push(q);
-    }
-    function endOf(k){ return k * PER + PER; } // quadro do fim do raio k
+    // Mapa: ponto 0 = centro; 1+k = fim do raio k; 9+k = meio do raio k (quadro MID).
+    // Trilhas: 0..7 = centro -> meio; 8..15 = anel de fora (fim k -> fim k+1);
+    // 16..23 = meio -> fim; 24..31 = anel do meio (meio k -> meio k+1): perto da raposa a cabeça gira em volta, sem voltar ao centro.
+    var STEP = Math.PI / 4, RING0 = 1 + 8 * PER, E = [], NN = 17, ADJ = [];
+    for (var q = 0; q < NN; q++) ADJ.push([]);
+    function ray(k, j){ return j <= 0 ? 0 : k * PER + Math.min(PER, j); } // quadro j (0..PER) do raio k
+    var base = RING0, ed;
+    for (q = 0; q < 8; q++) E.push({a: 0, b: 9 + q, len: MID, k: q, t: "in"});
+    for (q = 0; q < 8; q++) { E.push({a: 1 + q, b: 1 + (q + 1) % 8, len: SEG[q] + 1, k: q, t: "ring", first: base}); base += SEG[q]; }
+    for (q = 0; q < 8; q++) E.push({a: 9 + q, b: 1 + q, len: PER - MID, k: q, t: "out"});
+    for (q = 0; q < 8; q++) { E.push({a: 9 + q, b: 9 + (q + 1) % 8, len: SIN[q] + 1, k: q, t: "mid", first: base}); base += SIN[q]; }
+    E.forEach(function(ed, i){ ADJ[ed.a].push(i); ADJ[ed.b].push(i); });
     function frameAt(e, i){ // quadro na posição inteira i da trilha e
-      var ed = E[e];
-      if (!ed.ring) return i <= 0 ? 0 : 1 + ed.k * PER + Math.min(PER, i) - 1;
-      return i <= 0 ? endOf(ed.k) : i >= ed.len ? endOf((ed.k + 1) % 8) : ed.first + i - 1;
+      var ed = E[e], k = ed.k, k2 = (k + 1) % 8;
+      if (ed.t === "in") return ray(k, Math.min(MID, i));
+      if (ed.t === "out") return ray(k, MID + Math.max(0, Math.min(ed.len, i)));
+      if (ed.t === "ring") return i <= 0 ? ray(k, PER) : i >= ed.len ? ray(k2, PER) : ed.first + i - 1;
+      return i <= 0 ? ray(k, MID) : i >= ed.len ? ray(k2, MID) : ed.first + i - 1;
     }
     function wrap(a){ while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
     // distância (em quadros) de cada ponto do mapa até o alvo
     function dists(t){
-      var D = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9, 1e9, 1e9, 1e9], te = E[t.e], ch = true;
+      var D = [], te = E[t.e], ch = true;
+      for (var n = 0; n < NN; n++) D.push(1e9);
       D[te.a] = t.x; D[te.b] = te.len - t.x;
-      while (ch) { ch = false; for (var i = 0; i < 16; i++) { var ed = E[i];
+      while (ch) { ch = false; for (var i = 0; i < E.length; i++) { var ed = E[i];
         if (D[ed.a] + ed.len < D[ed.b] - 1e-6) { D[ed.b] = D[ed.a] + ed.len; ch = true; }
         if (D[ed.b] + ed.len < D[ed.a] - 1e-6) { D[ed.a] = D[ed.b] + ed.len; ch = true; } } }
       return D;
@@ -510,10 +517,12 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       var p = PER * Math.max(0, Math.min(1, (m - .06) / .42)); // longe o bastante = giro completo
       if (p < .5) return {e: 0, x: 0};
       var th = ((ang / STEP) % 8 + 8) % 8;
-      if (p >= PER - .5) { var k = Math.floor(th) % 8; return {e: 8 + k, x: (th - Math.floor(th)) * E[8 + k].len}; }
-      // meio do caminho: raio mais próximo, com folga para não ficar trocando de raio
+      var k = Math.floor(th) % 8, f = th - Math.floor(th);
+      if (p >= PER - .5) { kT = Math.round(th) % 8; return {e: 8 + k, x: f * E[8 + k].len}; } // anel de fora
+      if (p >= MID * .55 && p <= MID + (PER - MID) * .45) { kT = Math.round(th) % 8; return {e: 24 + k, x: f * E[24 + k].len}; } // anel do meio
+      // perto do centro ou perto do fim: raio mais próximo, com folga para não ficar trocando de raio
       if (Math.abs(wrap(ang - kT * STEP)) > STEP * .5 + .2) kT = Math.round(th) % 8;
-      return {e: kT, x: p};
+      return p < MID ? {e: kT, x: p} : {e: 16 + kT, x: p - MID};
     }
     function tick(now){
       if (!test && !mouse && now - lastMove > 2500) {
@@ -550,7 +559,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
       requestAnimationFrame(tick);
     }
     var small = window.matchMedia("(max-width: 620px)").matches;
-    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=2"; // v: muda quando o vídeo muda (evita cache antigo)
+    var url = "img/raposa/raposa-anel-" + (small ? "mobile" : "desktop") + ".mp4?v=3"; // v: muda quando o vídeo muda (evita cache antigo)
     function use(src){
       slots.forEach(function(s){
         s.v.src = src; s.v.load();

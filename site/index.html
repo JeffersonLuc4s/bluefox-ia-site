@@ -3,71 +3,331 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlueFox IA | Sites, Agentes de IA, Social Media e Tráfego Pago</title>
-<meta name="description" content="A BlueFox IA impulsiona negócios pequenos e grandes com criação de sites, agentes autônomos de IA, social media e gestão de tráfego. Atendimento em todo o Brasil.">
+<title>BlueFox IA | Sites, Sistemas, Agentes de IA e Tráfego Pago</title>
+<meta name="description" content="A BlueFox IA cria sites, sistemas completos sob medida, agentes de IA, social media e gestão de tráfego para negócios pequenos e grandes. Atendimento em todo o Brasil.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="BlueFox IA | Tecnologia que faz o seu negócio crescer">
-<meta property="og:description" content="Sites, agentes de IA, posts para Instagram e anúncios. Tudo em um só lugar.">
+<meta property="og:title" content="BlueFox IA | Sites, sistemas e IA para o seu negócio crescer">
+<meta property="og:description" content="Sites, sistemas sob medida, agentes de IA, posts e anúncios. Tudo em um só lugar.">
 <meta property="og:image" content="img/og-image.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0B1B3F">
+<meta name="theme-color" content="#050B1C">
 <link rel="icon" type="image/png" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // marca que o JavaScript está ligado; a abertura animada só aparece uma vez por visita (?intro força)
+  (function(d){ d.classList.add("js");
+    try { if (sessionStorage.getItem("bfx-intro") && !/[?&]intro/.test(location.search)) d.classList.add("seen"); } catch(e){}
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("calm");
+  })(document.documentElement);
+</script>
 <style>
 :root{
-  --navy:#0B1B3F; --navy-2:#0F2552; --ink:#0A1530; --blue:#1E6BFF; --cyan:#22D3EE;
-  --text:#E8EEFC; --muted:#9FB0D6; --card:#112A5C; --line:rgba(255,255,255,.08);
-  --grad:linear-gradient(135deg,#1E6BFF 0%,#22D3EE 100%);
+  --ink:#050B1C; --ink-2:#081330; --navy:#0B1B3F; --navy-2:#0F2552; --blue:#1E6BFF; --cyan:#22D3EE;
+  --text:#E8EEFC; --muted:#94A6CF; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14); --card:#112A5C;
+  --grad:linear-gradient(135deg,#1E6BFF 0%,#22D3EE 100%); --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;letter-spacing:-.02em}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(34,211,238,.35)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;letter-spacing:-.03em}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(30,107,255,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(34,211,238,.4)}
-.btn-ghost{border:1px solid rgba(255,255,255,.2);color:var(--text)}
-.btn-ghost:hover{background:rgba(255,255,255,.06)}
-.btn svg{width:20px;height:20px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(30,107,255,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+.btn-primary:hover{box-shadow:0 16px 44px rgba(34,211,238,.45)}
+.btn-primary:hover::after{left:130%}
+.btn-ghost{border:1px solid var(--line-2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn svg{width:20px;height:20px;flex:none}
+@keyframes up{to{transform:none}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{50%{opacity:0}}
 
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(10,21,48,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+/* barra de progresso da rolagem */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:var(--grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 10px var(--cyan)}
+
+/* abertura animada */
+.intro{display:none}
+.js .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--ink);clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1);cursor:pointer}
+.js.seen .intro,.js.calm .intro{display:none}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 50% 50%,rgba(30,107,255,.22),transparent 70%)}
+.intro-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .4s,transform .6s var(--ease)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro.out .intro-in{opacity:0;transform:translateY(-30px)}
+.intro-logo{width:86px;height:86px;border-radius:24px;box-shadow:0 0 0 1px rgba(34,211,238,.4),0 0 70px rgba(30,107,255,.55);animation:introLogo 1s var(--ease) both}
+@keyframes introLogo{0%{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+.intro-name{display:flex;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:-.02em;overflow:hidden;padding-bottom:4px}
+.intro-name span{display:inline-block;transform:translateY(110%);animation:up .7s var(--ease) forwards}
+.intro-name em{font-style:normal;color:var(--cyan)}
+.intro-bar{width:200px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.intro-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);animation:bar 1.25s cubic-bezier(.6,0,.2,1) forwards .2s}
+@keyframes bar{to{transform:scaleX(1)}}
+.intro-pct{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.25em;color:var(--muted)}
+
+/* topo */
+header{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
+header.solid{background:rgba(5,11,28,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px;font-family:Sora;font-weight:800;font-size:21px}
 .brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 0 0 1px rgba(34,211,238,.35),0 4px 14px rgba(30,107,255,.25)}
 .brand span{color:var(--cyan)}
 .menu{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+.menu a{position:relative;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .3s var(--ease)}
 .menu a:hover{color:#fff}
+.menu a:hover::after{transform:scaleX(1)}
 .nav .btn{padding:11px 20px;font-size:15px}
 .burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
 .burger svg{width:28px;height:28px}
+.js header{opacity:0;transform:translateY(-16px)}
+.ready header{opacity:1;transform:none;transition:opacity .8s .5s,transform .8s var(--ease) .5s,background .35s,border-color .35s}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:90px 0 100px;background:
-  radial-gradient(760px 420px at 50% 20%,rgba(30,107,255,.28),transparent 70%),
-  radial-gradient(500px 300px at 10% 90%,rgba(34,211,238,.12),transparent 70%),var(--navy)}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;text-align:center;max-width:860px}
-.hero p.lead{margin-left:auto;margin-right:auto}
-.hero .hero-ctas,.hero .tags{justify-content:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:var(--cyan);font-size:14px;font-weight:600;margin-bottom:22px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
-.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800;margin-bottom:22px}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:560px;margin-bottom:34px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;isolation:isolate}
+#heroBg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.aurora{position:absolute;inset:-20%;z-index:-2;pointer-events:none;background:
+  radial-gradient(38% 34% at 72% 34%,rgba(30,107,255,.38),transparent 70%),
+  radial-gradient(30% 30% at 18% 72%,rgba(34,211,238,.16),transparent 70%),
+  radial-gradient(50% 36% at 46% 0%,rgba(30,107,255,.22),transparent 70%);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(-4%,3%,0) rotate(5deg) scale(1.08)}}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(transparent,var(--ink));z-index:-1;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero-grid>*{min-width:0}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);color:var(--cyan);font-size:13.5px;font-weight:600;margin-bottom:24px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2s ease-in-out infinite}
+.hero h1{font-size:clamp(38px,5.3vw,70px);font-weight:800;margin-bottom:24px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>i{display:inline-block;font-style:normal}
+.js .w>i{transform:translateY(108%)}
+.ready .w>i{animation:up 1s var(--ease) forwards;animation-delay:calc(var(--d)*55ms + 150ms)}
+.rot{position:relative;display:block;height:1.16em;overflow:hidden}
+.rot b{position:absolute;left:0;top:0;font-weight:800;white-space:nowrap;transform:translateY(110%);transition:transform .75s var(--ease)}
+.rot b.on{transform:none}
+.rot b.off{transform:translateY(-110%)}
+html:not(.js) .rot b:first-child{transform:none}
+.lead{font-size:18.5px;color:var(--muted);max-width:540px;margin-bottom:34px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-art{position:relative;display:flex;justify-content:center}
-.hero-art img{position:relative;width:100%;height:auto;max-width:400px;filter:drop-shadow(0 20px 50px rgba(30,107,255,.55));animation:float 6s ease-in-out infinite}
-.hero-grid>*,.why>*{min-width:0}
-body{overflow-x:hidden}
-.hero-art::before{content:"";position:absolute;inset:12% 14%;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.25),transparent 65%);filter:blur(30px)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.js [data-in]{opacity:0;transform:translateY(22px)}
+.ready [data-in]{animation:fadeUp .9s var(--ease) forwards;animation-delay:calc(var(--d,0)*120ms + 550ms)}
+.hero-note{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:14px;color:var(--muted)}
+.hero-note span{display:flex;align-items:center;gap:8px}
+.hero-note svg{width:16px;height:16px;stroke:var(--cyan)}
 
-/* raposa animada do topo */
+/* janela que "constrói" um site ao vivo */
+.build{position:relative;perspective:1400px}
+.js .build{opacity:0;transform:translateY(40px) scale(.96)}
+.ready .build{opacity:1;transform:none;transition:opacity 1.1s .6s,transform 1.2s var(--ease) .6s}
+.bw{position:relative;border-radius:18px;background:rgba(8,18,44,.86);border:1px solid var(--line-2);box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 90px rgba(30,107,255,.2);overflow:hidden;transform:rotateY(var(--ry,-7deg)) rotateX(var(--rx,4deg));transition:transform .8s var(--ease)}
+.bw::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 35%)}
+.bw-top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.bw-top>i{width:10px;height:10px;border-radius:50%;background:#FF5F57}
+.bw-top>i:nth-child(2){background:#FEBC2E}.bw-top>i:nth-child(3){background:#28C840}
+.bw-url{flex:1;display:flex;align-items:center;gap:8px;margin-left:10px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.05);font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.bw-url svg{width:12px;height:12px;stroke:#28C840}
+.bw-body{display:grid;grid-template-columns:1fr 1.12fr;height:350px}
+.code{padding:16px 12px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.85;color:#C7D3F0;white-space:pre;overflow:hidden;border-right:1px solid var(--line);background:rgba(3,8,22,.45)}
+.code .ln{display:block}
+.code .n{display:inline-block;width:22px;color:#33456F;user-select:none}
+.tk-t{color:#22D3EE}.tk-a{color:#7AA8FF}.tk-s{color:#9BE7A8}.tk-k{color:#C792EA}.tk-f{color:#FFCB6B}.tk-c{color:#5A6C93}.tk-p{color:#8FA0C8}.tk-x{color:#E8EEFC}
+.caret{display:inline-block;width:7px;height:14px;margin-left:1px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.pv{position:relative;padding:16px;overflow:hidden;background:radial-gradient(240px 160px at 80% 10%,rgba(30,107,255,.25),transparent 70%),linear-gradient(180deg,#0E2150,#0A1838)}
+.pv-it{opacity:0;transform:translateY(12px) scale(.96);filter:blur(5px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
+.pv-it.on{opacity:1;transform:none;filter:none}
+.pv-nav{display:flex;align-items:center;gap:8px;margin-bottom:22px}
+.pv-nav b{width:18px;height:18px;border-radius:6px;background:var(--grad)}
+.pv-nav s{height:6px;width:26px;border-radius:4px;background:rgba(255,255,255,.14);text-decoration:none}
+.pv-nav s:first-of-type{margin-left:auto}
+.pv-h{font-family:Sora;font-weight:800;font-size:21px;line-height:1.12;letter-spacing:-.02em;margin-bottom:8px}
+.pv-p{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+.pv-btn{display:inline-block;font-size:11px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--grad);box-shadow:0 6px 16px rgba(30,107,255,.4)}
+.pv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.pv-cards span{height:64px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative}
+.pv-cards span::before{content:"";position:absolute;left:9px;top:10px;width:16px;height:16px;border-radius:5px;background:rgba(34,211,238,.35)}
+.pv-cards span::after{content:"";position:absolute;left:9px;right:12px;bottom:12px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.pv-chat{position:absolute;right:12px;bottom:12px;display:flex;align-items:flex-end;gap:7px}
+.pv-chat em{font-style:normal;font-size:10.5px;background:#fff;color:#0A1530;font-weight:600;padding:6px 9px;border-radius:10px 10px 2px 10px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.pv-chat img{width:30px;height:30px;border-radius:9px}
+.toast{position:absolute;left:50%;top:14px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(10,30,20,.92);border:1px solid rgba(40,200,64,.5);color:#B8F5C4;white-space:nowrap;opacity:0;transform:translate(-50%,-12px);transition:opacity .4s,transform .5s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast i{width:16px;height:16px;border-radius:50%;background:#28C840;display:grid;place-items:center}
+.toast svg{width:10px;height:10px;stroke:#fff}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;font-size:13px;font-weight:600;background:rgba(10,24,58,.88);border:1px solid var(--line-2);box-shadow:0 14px 34px rgba(0,0,0,.45);backdrop-filter:blur(8px);animation:float 6s ease-in-out infinite;white-space:nowrap;z-index:2}
+.chip svg{width:16px;height:16px;stroke:var(--cyan)}
+.chip.c1{left:-30px;bottom:16%}.chip.c2{right:-18px;top:-18px;animation-delay:-2s}.chip.c3{right:8%;bottom:-20px;animation-delay:-4s}
+
+/* faixa que corre */
+.marquee{position:relative;border-block:1px solid var(--line);padding:20px 0;overflow:hidden;background:rgba(255,255,255,.015);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{display:flex;align-items:center;gap:42px;padding-right:42px;font-family:Sora;font-weight:700;font-size:22px;color:#4A5D8C;white-space:nowrap}
+.mq span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 12px var(--cyan)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* seções */
+section{padding:110px 0;position:relative}
+.head{text-align:center;max-width:700px;margin:0 auto 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--cyan)}
+.head h2,.split h2{font-size:clamp(32px,4.2vw,50px);margin-bottom:16px}
+.head p{color:var(--muted);font-size:17.5px}
+.js [data-r]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js [data-r].in{opacity:1;transform:none}
+
+/* serviços em grade */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bx{position:relative;grid-column:span 2;border-radius:22px;padding:30px;background:linear-gradient(180deg,rgba(15,37,82,.6),rgba(8,19,48,.6));border:1px solid var(--line);overflow:hidden;isolation:isolate}
+.bx::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-30%),rgba(34,211,238,.12),transparent 45%);opacity:0;transition:opacity .35s}
+.bx::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-30%),rgba(34,211,238,.8),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.bx:hover::before,.bx:hover::after{opacity:1}
+.bx.big{grid-column:span 3;display:flex;flex-direction:column}
+.bx.wide{grid-column:span 6;display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+.ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(30,107,255,.14);border:1px solid rgba(30,107,255,.35);margin-bottom:20px}
+.ico svg{width:24px;height:24px;stroke:var(--cyan)}
+.bx h3{font-size:21px;margin-bottom:10px}
+.bx p{color:var(--muted);font-size:15.5px}
+.badge{position:absolute;top:24px;right:24px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:var(--cyan);padding:4px 10px;border-radius:999px}
+.ticks{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.ticks li{font-size:14px;padding-left:22px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--grad)}
+.mini{margin-top:auto;padding-top:26px}
+/* mini desenhos dentro dos cartões */
+.devs{position:relative;height:120px}
+.devs .lap{position:absolute;left:0;bottom:0;width:78%;height:108px;border-radius:10px 10px 4px 4px;border:1px solid var(--line-2);background:linear-gradient(180deg,#123068,#0A1838);overflow:hidden}
+.devs .lap::before{content:"";position:absolute;left:12px;top:14px;width:45%;height:9px;border-radius:4px;background:rgba(255,255,255,.25);box-shadow:0 16px 0 -2px rgba(255,255,255,.1),0 32px 0 -2px rgba(255,255,255,.1)}
+.devs .lap::after{content:"";position:absolute;left:12px;bottom:14px;width:56px;height:16px;border-radius:999px;background:var(--grad)}
+.devs .ph{position:absolute;right:4%;bottom:0;width:62px;height:118px;border-radius:12px;border:1px solid var(--line-2);background:linear-gradient(180deg,#16397A,#0A1838);box-shadow:-10px 10px 30px rgba(0,0,0,.4)}
+.devs .ph::before{content:"";position:absolute;left:9px;right:9px;top:16px;height:30px;border-radius:6px;background:rgba(34,211,238,.25)}
+.devs .ph::after{content:"";position:absolute;left:9px;right:16px;top:54px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);box-shadow:0 12px 0 rgba(255,255,255,.1),0 24px 0 rgba(255,255,255,.1)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.bars i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#22D3EE,#1E6BFF);transform:scaleY(.1);transform-origin:bottom;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*80ms)}
+.in .bars i,.bars.in i{transform:none}
+.flow{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
+.flow .nd{flex:1;min-width:0;text-align:center;padding:14px 8px;border-radius:14px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:13px;font-weight:600;transition:border-color .4s,box-shadow .4s,background .4s}
+.flow .nd small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.flow .nd.lit{border-color:rgba(34,211,238,.7);background:rgba(34,211,238,.08);box-shadow:0 0 24px rgba(34,211,238,.25)}
+.flow .ar{flex:none;width:28px;height:2px;position:relative;background:var(--line-2);overflow:hidden}
+.flow .ar::after{content:"";position:absolute;inset:0;background:var(--grad);transform:translateX(-100%);animation:pulse 2.4s linear infinite}
+@keyframes pulse{50%,100%{transform:translateX(100%)}}
+.bubbles{display:grid;gap:8px;margin-top:22px}
+.bubbles span{justify-self:start;font-size:12.5px;padding:7px 12px;border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.06)}
+.bubbles span:nth-child(2){justify-self:end;border-radius:14px 4px 14px 14px;background:rgba(30,107,255,.35)}
+.spark-line{margin-top:22px;width:100%;height:70px}
+.spark-line path{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.8s var(--ease) .2s}
+.in .spark-line path{stroke-dashoffset:0}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px}
+.feed i{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,rgba(30,107,255,.5),rgba(34,211,238,.25))}
+.feed i:nth-child(2n){background:linear-gradient(135deg,rgba(34,211,238,.35),rgba(15,37,82,.8))}
+.feed i:nth-child(3n){background:rgba(255,255,255,.06)}
+
+/* sistemas */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.split>*{min-width:0}
+.split p.sub{color:var(--muted);font-size:17.5px;margin-bottom:26px}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px}
+.checks li{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14.5px}
+.checks svg{flex:none;width:18px;height:18px;stroke:var(--cyan);margin-top:2px}
+.dash{position:relative;display:grid;grid-template-columns:58px 1fr;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);background:#081432;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 80px rgba(30,107,255,.15)}
+.dash-side{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0;border-right:1px solid var(--line);background:rgba(255,255,255,.025)}
+.dash-side i{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.07)}
+.dash-side i:first-child{background:var(--grad);margin-bottom:8px}
+.dash-main{padding:20px;min-width:0}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dash-top b{font-family:Sora;font-size:15px}
+.dash-top span{width:30px;height:30px;border-radius:50%;background:var(--grad)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.kpi s{display:block;height:9px;margin-top:9px;border-radius:5px;background:linear-gradient(90deg,rgba(34,211,238,.6),rgba(30,107,255,.3));width:var(--w);text-decoration:none}
+.dash .bars{height:130px;margin-bottom:14px}
+.rows{display:grid;gap:7px}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);font-size:12.5px;opacity:0;transform:translateX(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*120ms + .5s)}
+.in .rw{opacity:1;transform:none}
+.rw em{font-style:normal;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(40,200,64,.15);color:#7BE495}
+.rw em.y{background:rgba(254,188,46,.15);color:#FFD27A}.rw em.b{background:rgba(34,211,238,.15);color:var(--cyan)}
+.cap{position:absolute;right:14px;bottom:10px;font-size:10.5px;color:#4A5D8C}
+
+/* portfólio */
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pf-card{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s}
+.pf-card:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.35);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.pf-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pf-bar i{width:8px;height:8px;border-radius:50%;background:#2A3A63}
+.pf-shot{position:relative;aspect-ratio:16/10;background:#0A1838;overflow:hidden}
+.pf-shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:object-position 5s ease}
+.pf-card:hover .pf-shot img{object-position:bottom}
+.pf-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;margin-top:auto}
+.pf-info h3{font-size:17px}
+.pf-info small{color:var(--muted);font-size:13px}
+.pf-go{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);transition:background .3s,transform .3s}
+.pf-go svg{width:16px;height:16px;stroke:currentColor}
+.pf-card:hover .pf-go{background:var(--grad);transform:rotate(-45deg);border-color:transparent}
+.pf-soon .pf-shot{display:grid;place-items:center;background:linear-gradient(110deg,#0A1838 30%,#132E66 50%,#0A1838 70%);background-size:220% 100%;animation:shim 2.6s linear infinite}
+@keyframes shim{to{background-position:-220% 0}}
+.pf-soon .pf-shot div{display:grid;justify-items:center;gap:10px;color:var(--muted);font-size:13px}
+.pf-soon .pf-shot img{width:54px;height:54px;border-radius:14px;opacity:.75}
+.pf-cta{justify-content:center;align-items:flex-start;padding:34px;background:radial-gradient(400px 260px at 100% 0%,rgba(34,211,238,.18),transparent 70%),linear-gradient(160deg,#123a8a,#0B1B3F);border-color:rgba(34,211,238,.25)}
+.pf-cta h3{font-size:26px;margin-bottom:12px}
+.pf-cta p{color:var(--muted);margin-bottom:24px}
+
+/* como funciona */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.tl::before,.tl-fill{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;border-radius:2px;background:var(--line-2)}
+.tl-fill{background:var(--grad);transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 14px var(--cyan)}
+.tl-step .dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:var(--ink-2);border:1px solid var(--line-2);font-family:Sora;font-weight:800;color:var(--muted);transition:all .5s var(--ease)}
+.tl-step.on .dot{border-color:var(--cyan);color:#fff;background:#0B2457;box-shadow:0 0 0 7px rgba(34,211,238,.07),0 0 26px rgba(34,211,238,.4)}
+.tl-step h3{font-size:19px;margin-bottom:8px}
+.tl-step p{color:var(--muted);font-size:15px}
+
+/* por que */
+.why{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.why>*{min-width:0}
+.why-img{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(30,107,255,.38),transparent 70%),var(--navy);border:1px solid var(--line);display:grid;place-items:center;padding:44px}
+.why-img::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;-webkit-mask:radial-gradient(circle at 50% 50%,#000,transparent 75%);mask:radial-gradient(circle at 50% 50%,#000,transparent 75%)}
+.why-img img{position:relative;width:100%;height:auto;max-width:250px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4));animation:float 7s ease-in-out infinite}
+.why h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px}
+.why .sub{color:var(--muted);margin-bottom:28px;font-size:17px}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.point{padding:20px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:border-color .3s,transform .3s var(--ease)}
+.point:hover{border-color:rgba(34,211,238,.3);transform:translateY(-3px)}
+.point strong{display:block;font-family:Sora;font-size:16px;margin-bottom:6px}
+.point span{color:var(--muted);font-size:14.5px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.stack span{font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#B5C3E4}
+
+/* dúvidas */
+.alt{background:linear-gradient(180deg,var(--ink),#071230 50%,var(--ink))}
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px 24px;transition:border-color .3s,background .3s}
+details[open]{border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.04)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--cyan);font-size:20px;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+
+/* chamada final */
+.cta{padding:20px 0 110px}
+.cta-box{position:relative;overflow:hidden;border-radius:32px;padding:80px 48px;text-align:center;background:radial-gradient(700px 340px at 50% 0%,rgba(34,211,238,.28),transparent 70%),linear-gradient(135deg,#123a8a,#0B1B3F 70%);border:1px solid rgba(34,211,238,.25);isolation:isolate}
+.cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%);mask:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 70%)}
+.cta-box h2{font-size:clamp(32px,4.6vw,56px);margin-bottom:16px}
+.cta-box p{color:#B5C3E4;font-size:18px;max-width:600px;margin:0 auto 34px}
+.cta-box .hero-ctas{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--muted);font-size:14px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;align-items:start}
+.foot .brand{font-size:19px;color:var(--text);margin-bottom:12px}
+.foot .brand img{width:36px;height:36px;border-radius:10px}
+.foot h4{font-family:Sora;font-size:14px;color:var(--text);margin-bottom:12px}
+.foot nav{display:grid;gap:8px}
+.foot nav a:hover{color:#fff}
+.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
+
+/* mascote no canto (mesmo de antes) */
 .fox-stage{position:relative;width:100%;max-width:350px;aspect-ratio:560/888;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:foxIn 1.1s cubic-bezier(.2,1.4,.4,1) both .15s}
 .fox-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:5%;border-radius:50%;background:#020817;opacity:.55;filter:blur(10px);z-index:0}
 .fox-poster,.fox-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;animation:none!important;filter:drop-shadow(0 18px 40px rgba(30,107,255,.45));z-index:1}
@@ -78,78 +338,6 @@ body{overflow-x:hidden}
 .fox-stage.hop{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-34px) scale(.97,1.04)}80%{transform:translateY(0) scale(1.03,.97)}100%{transform:none}}
 @keyframes foxIn{0%{opacity:0;transform:translateY(60px) scale(.8)}100%{opacity:1;transform:none}}
-.fox-ring{position:absolute;left:50%;top:44%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(34,211,238,.25);box-shadow:0 0 60px rgba(34,211,238,.18) inset;animation:ring 4s ease-out infinite;pointer-events:none}
-.fox-ring.r2{animation-delay:2s}
-@keyframes ring{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
-.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 24px rgba(34,211,238,.6);animation:spark 5s ease-in-out infinite;pointer-events:none}
-.spark.s1{left:6%;top:30%}.spark.s2{right:4%;top:18%;animation-delay:1.3s;width:5px;height:5px}.spark.s3{left:14%;top:72%;animation-delay:2.4s;width:5px;height:5px}.spark.s4{right:10%;top:62%;animation-delay:3.4s}
-@keyframes spark{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-22px);opacity:1}}
-.hero-grid>div:first-child>*{animation:fadeUp .8s ease both}
-.hero-grid>div:first-child>*:nth-child(2){animation-delay:.1s}.hero-grid>div:first-child>*:nth-child(3){animation-delay:.2s}.hero-grid>div:first-child>*:nth-child(4){animation-delay:.3s}.hero-grid>div:first-child>*:nth-child(5){animation-delay:.4s}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
-.still .fox-stage,.still .hero-grid>div:first-child>*{animation:none!important}
-@media (prefers-reduced-motion:reduce){.fox-stage,.fox-ring,.spark,.hero-grid>div:first-child>*{animation:none!important}}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
-.tags span{font-size:13px;color:var(--muted);padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03)}
-
-/* sections */
-section{padding:96px 0}
-.head{text-align:center;max-width:680px;margin:0 auto 56px}
-.eyebrow{color:var(--cyan);font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-.head h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
-.head p{color:var(--muted);font-size:17px}
-
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:linear-gradient(180deg,rgba(17,42,92,.75),rgba(15,37,82,.45));border:1px solid var(--line);border-radius:20px;padding:30px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.35)}
-.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(30,107,255,.15);border:1px solid rgba(30,107,255,.35);margin-bottom:20px}
-.icon svg{width:26px;height:26px;stroke:var(--cyan)}
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{color:var(--muted);font-size:15.5px}
-.card ul{list-style:none;margin-top:16px;display:grid;gap:8px}
-.card li{font-size:14.5px;color:var(--text);padding-left:24px;position:relative}
-.card li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--grad)}
-.card.featured{grid-column:span 2;background:linear-gradient(135deg,rgba(30,107,255,.25),rgba(34,211,238,.08)),var(--card);border-color:rgba(34,211,238,.3)}
-.card.featured .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--ink);background:var(--cyan);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-
-.alt{background:var(--navy)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
-.step{position:relative;padding:28px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:Sora;font-weight:800;font-size:34px;display:block;margin-bottom:12px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-size:18px;margin-bottom:8px}
-.step p{color:var(--muted);font-size:15px}
-
-.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.why-img{border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(30,107,255,.35),transparent 70%),var(--navy);border:1px solid var(--line);display:grid;place-items:center;padding:40px}
-.why-img img{width:100%;height:auto;max-width:250px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-.why h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
-.why > div > p{color:var(--muted);margin-bottom:28px;font-size:17px}
-.points{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.point{padding:20px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.point strong{display:block;font-family:Sora;font-size:16px;margin-bottom:6px}
-.point span{color:var(--muted);font-size:14.5px}
-
-.faq{max-width:780px;margin:0 auto;display:grid;gap:14px}
-details{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
-summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--cyan);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:12px;font-size:15.5px}
-
-.cta{padding:0 0 96px}
-.cta-box{border-radius:28px;padding:60px 48px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(34,211,238,.25),transparent 70%),linear-gradient(135deg,#123a8a,#0B1B3F);border:1px solid rgba(34,211,238,.25)}
-.cta-box h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
-.cta-box p{color:var(--muted);font-size:18px;max-width:580px;margin:0 auto 30px}
-
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
-.foot .brand{font-size:18px;color:var(--text)}
-.foot .brand img{width:34px;height:34px;border-radius:10px}
-
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45);transition:transform .2s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float svg{width:32px;height:32px;fill:#fff}
-
 /* mascote no canto (no lugar do botão do WhatsApp) */
 .mascot{position:fixed;right:14px;bottom:6px;z-index:60;width:112px}
 .mascot .fox-stage{max-width:none}
@@ -176,39 +364,74 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .fc-wa{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#25D366;flex:none}
 .fc-wa svg{width:22px;height:22px;fill:#fff}
 @media (max-width:620px){.mascot{width:84px;right:8px}.fox-chat{right:12px;bottom:150px}.fox-hi{font-size:13px}}
+.still .fox-stage{animation:none!important}
 
-@media (max-width:960px){
-  .hero-grid,.why{grid-template-columns:1fr}
-  .hero-art img{max-width:240px}
-  .hero-art{order:-1;margin-bottom:-10px}
-  .why-img{padding:28px}.why-img img{max-width:170px}
-  .services{grid-template-columns:1fr 1fr}
-  .card.featured{grid-column:span 2}
-  .steps{grid-template-columns:1fr 1fr}
+@media (max-width:1000px){
+  .hero{min-height:0;padding:120px 0 70px}
+  .hero-grid,.split,.why{grid-template-columns:1fr}
+  .hero-grid{gap:60px}
+  .build{max-width:600px;width:100%;margin:0 auto}
+  .chip.c1{left:-8px}.chip.c2{right:-6px}
+  .bento{grid-template-columns:1fr 1fr}
+  .bx,.bx.big{grid-column:span 1}
+  .bx.wide{grid-column:span 2;grid-template-columns:1fr}
+  .pf{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr 1fr;row-gap:40px}
+  .tl::before,.tl-fill{display:none}
+  .why-img{padding:30px}.why-img img{max-width:180px}
   .menu{display:none}
-  .menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--ink);padding:20px 24px;border-bottom:1px solid var(--line)}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:rgba(5,11,28,.97);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
   .burger{display:block}
   .nav .btn{display:none}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:span 2}
 }
-@media (max-width:620px){
-  section{padding:72px 0}
-  .hero{padding:24px 0 70px}
-  .services,.steps,.points{grid-template-columns:1fr}
-  .card.featured{grid-column:auto}
-  .cta-box{padding:44px 24px}
-  .hero-ctas .btn{width:100%;justify-content:center}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .hero{padding:104px 0 56px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .lead{font-size:16.5px}
+  .hero-ctas .btn{width:100%}
+  .bw-body{grid-template-columns:1fr;grid-template-rows:205px 1fr;height:480px}
+  .code{border-right:0;border-bottom:1px solid var(--line);font-size:11px}
+  .bw{transform:none!important}
+  .chip{font-size:12px;padding:7px 11px}
+  .chip.c1{display:none}
+  .bento,.pf,.checks,.points,.ticks{grid-template-columns:1fr}
+  .bx.wide{grid-column:auto}
+  .flow{flex-direction:column;align-items:stretch}
+  .flow .ar{width:2px;height:18px;margin:0 auto}
+  .tl{grid-template-columns:1fr}
+  .kpis{gap:6px}
+  .cta-box{padding:56px 22px}
+  .foot{grid-template-columns:1fr}
+  .foot>div:first-child{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 
-<header>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <img class="intro-logo" src="img/fox-logo-512.webp" alt="" width="86" height="86">
+    <div class="intro-name"><span style="animation-delay:.25s">Blue</span><span style="animation-delay:.33s">Fox</span><span style="animation-delay:.41s">&nbsp;<em>IA</em></span></div>
+    <div class="intro-bar"><i></i></div>
+    <div class="intro-pct" id="introPct">000</div>
+  </div>
+</div>
+<div class="progress" id="progress"></div>
+
+<header id="top">
   <div class="wrap nav">
     <a href="#" class="brand"><img src="img/fox-logo-512.webp" alt="Mascote BlueFox IA">BlueFox <span>IA</span></a>
     <nav class="menu" id="menu">
       <a href="#servicos">Serviços</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#projetos">Projetos</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#por-que">Por que a BlueFox</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-primary wa-link" href="#">Fale com a gente</a>
@@ -219,111 +442,235 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" id="inicio">
+  <div class="aurora"></div>
+  <canvas id="heroBg" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <div class="pill"><i></i>Tecnologia e IA para negócios</div>
-      <h1>Seu negócio mais <span class="grad-text">esperto</span> no digital.</h1>
-      <p class="lead">Criamos sites, agentes de IA que atendem os seus clientes, posts para o Instagram e anúncios que trazem gente nova. Tudo para impulsionar negócios pequenos e grandes, num só lugar.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary wa-link" href="#">
+      <div class="pill" data-in style="--d:0"><i></i>Sites · Sistemas · IA · Tráfego</div>
+      <h1>
+        <span data-split>Sites e sistemas que fazem o seu negócio</span>
+        <span class="rot" id="rot" aria-live="off"><b class="grad-text">vender mais.</b><b class="grad-text">crescer.</b><b class="grad-text">decolar.</b><b class="grad-text">atender 24h.</b></span>
+      </h1>
+      <p class="lead" data-in style="--d:1">A BlueFox IA cria sites rápidos, sistemas sob medida e agentes de IA que atendem os seus clientes, e ainda cuida dos anúncios para trazer gente nova. Tudo num só lugar, explicado em português simples.</p>
+      <div class="hero-ctas" data-in style="--d:2">
+        <a class="btn btn-primary wa-link mag" href="#">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.93-4.67-4.11-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg>
-          Quero crescer no digital
+          Quero o meu projeto
         </a>
-        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        <a class="btn btn-ghost mag" href="#projetos">Ver projetos</a>
       </div>
-      <div class="tags"><span>Sites</span><span>Agentes de IA</span><span>Social media</span><span>Tráfego pago</span><span>Automações</span></div>
+      <div class="hero-note" data-in style="--d:3">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Prévia antes de fechar</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Orçamento sem compromisso</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Todo o Brasil</span>
+      </div>
+    </div>
+
+    <div class="build" aria-hidden="true">
+      <div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Perfeito no celular</div>
+      <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Pronto para o Google</div>
+      <div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>IA integrada</div>
+      <div class="bw" id="bw">
+        <div class="bw-top"><i></i><i></i><i></i><div class="bw-url"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>seunegocio.com.br</div></div>
+        <div class="bw-body">
+          <div class="code" id="code"></div>
+          <div class="pv">
+            <div class="pv-it pv-nav" data-k="nav"><b></b><s></s><s></s><s></s></div>
+            <div class="pv-it pv-h" data-k="h">Seu negócio no topo</div>
+            <div class="pv-it pv-p" data-k="p">Atendimento rápido, 24h</div>
+            <div class="pv-it" data-k="btn"><span class="pv-btn">Fale conosco</span></div>
+            <div class="pv-it pv-cards" data-k="cards"><span></span><span></span><span></span></div>
+            <div class="pv-it pv-chat" data-k="chat"><em>Olá! Posso ajudar?</em><img src="img/fox-logo-512.webp" alt=""></div>
+            <div class="toast" data-k="toast"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>Site no ar</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="mq">
+    <span>Criação de sites</span><span>Sistemas sob medida</span><span>Agentes de IA</span><span>Tráfego pago</span><span>Social media</span><span>Automações</span><span>SEO local</span>
+    <span>Criação de sites</span><span>Sistemas sob medida</span><span>Agentes de IA</span><span>Tráfego pago</span><span>Social media</span><span>Automações</span><span>SEO local</span>
+  </div>
+</div>
+
 <section id="servicos">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div class="eyebrow">O que fazemos</div>
       <h2>Tudo o que o seu negócio precisa para <span class="grad-text">vender mais</span></h2>
       <p>Você escolhe um serviço ou monta um pacote completo. A gente cuida da parte técnica, você cuida do seu negócio.</p>
     </div>
-    <div class="services">
-      <article class="card featured">
+    <div class="bento">
+      <article class="bx big" data-r>
         <span class="badge">Mais procurado</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
         <h3>Criação de sites</h3>
         <p>Sites modernos, rápidos e bonitos no celular, feitos para o seu negócio aparecer no Google e transformar visitas em clientes.</p>
-        <ul>
-          <li>Prévia do design antes de fechar</li>
-          <li>Botão direto para o seu WhatsApp</li>
-          <li>Pronto para aparecer no Google</li>
-          <li>Domínio próprio opcional (.com.br)</li>
-        </ul>
+        <ul class="ticks"><li>Prévia antes de fechar</li><li>Botão para o WhatsApp</li><li>Pronto para o Google</li><li>Domínio próprio opcional</li></ul>
+        <div class="mini"><div class="devs"><div class="lap"></div><div class="ph"></div></div></div>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
-        <h3>Agentes autônomos de IA</h3>
-        <p>Um atendente com inteligência artificial que responde os seus clientes no WhatsApp a qualquer hora, tira dúvidas e encaminha pedidos.</p>
+      <article class="bx big" data-r style="--d:1">
+        <span class="badge">Novo</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+        <h3>Sistemas completos</h3>
+        <p>Sistemas sob medida, do zero: painel de controle, agendamentos, pedidos, estoque, área do cliente com login e muito mais, do jeito que o seu negócio funciona.</p>
+        <ul class="ticks"><li>Painel administrativo</li><li>Acesso pelo celular</li><li>Integração com WhatsApp</li><li>Feito sob medida</li></ul>
+        <div class="mini"><div class="bars"><i style="--h:40%;--i:0"></i><i style="--h:62%;--i:1"></i><i style="--h:48%;--i:2"></i><i style="--h:80%;--i:3"></i><i style="--h:66%;--i:4"></i><i style="--h:92%;--i:5"></i><i style="--h:74%;--i:6"></i></div></div>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
-        <h3>Social media</h3>
-        <p>Posts, carrosséis e conteúdos para o Instagram com a cara da sua marca, para você aparecer com frequência e ser lembrado.</p>
+      <article class="bx" data-r>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+        <h3>Agentes de IA</h3>
+        <p>Um atendente com inteligência artificial que responde os seus clientes no WhatsApp a qualquer hora e encaminha pedidos.</p>
+        <div class="bubbles"><span>Vocês abrem domingo?</span><span>Abrimos sim, das 9h às 13h!</span></div>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+      <article class="bx" data-r style="--d:1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
         <h3>Gestão de tráfego</h3>
-        <p>Anúncios no Instagram, Facebook e Google mostrados para quem tem mais chance de comprar de você, com acompanhamento dos resultados.</p>
+        <p>Anúncios no Instagram, Facebook e Google mostrados para quem tem mais chance de comprar de você.</p>
+        <svg class="spark-line" viewBox="0 0 300 70" fill="none" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#1E6BFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="M2 62 C40 58 60 50 90 52 S140 30 170 36 S230 12 298 6" stroke="url(#sg)" stroke-width="3" stroke-linecap="round"/></svg>
       </article>
-      <article class="card">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
-        <h3>Automações com IA</h3>
-        <p>Tarefas repetitivas feitas no automático: respostas, organização de pedidos, lembretes e muito mais, para sobrar tempo para o que importa.</p>
+      <article class="bx" data-r style="--d:2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
+        <h3>Social media</h3>
+        <p>Posts, carrosséis e conteúdos para o Instagram com a cara da sua marca, para você ser lembrado.</p>
+        <div class="feed"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </article>
+      <article class="bx wide" data-r>
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Automações com IA</h3>
+          <p>Tarefas repetitivas feitas no automático: respostas, organização de pedidos, lembretes e muito mais, para sobrar tempo para o que importa.</p>
+        </div>
+        <div class="flow" id="flow">
+          <div class="nd">Mensagem chega<small>WhatsApp ou site</small></div><div class="ar"></div>
+          <div class="nd">IA entende<small>o que o cliente quer</small></div><div class="ar"></div>
+          <div class="nd">Pedido anotado<small>no seu sistema</small></div><div class="ar"></div>
+          <div class="nd">Você é avisado<small>na hora</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sistemas" class="alt">
+  <div class="wrap split">
+    <div data-r>
+      <div class="eyebrow">Sistemas sob medida</div>
+      <h2>Do site ao <span class="grad-text">sistema completo</span></h2>
+      <p class="sub">Quando a planilha e o caderno não dão mais conta, a gente cria um sistema do zero para organizar o seu negócio. Você usa pelo computador ou pelo celular, de qualquer lugar.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Painel para controlar tudo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Agendamento online</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pedidos e estoque</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Área do cliente com login</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cadastro de clientes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Integração com WhatsApp e pagamentos</li>
+      </ul>
+      <a class="btn btn-primary wa-sys mag" href="#">Quero um sistema</a>
+    </div>
+    <div data-r style="--d:2">
+      <div class="dash" aria-hidden="true">
+        <div class="dash-side"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dash-main">
+          <div class="dash-top"><b>Painel do seu negócio</b><span></span></div>
+          <div class="kpis"><div class="kpi">Pedidos<s style="--w:70%"></s></div><div class="kpi">Agenda<s style="--w:52%"></s></div><div class="kpi">Clientes<s style="--w:84%"></s></div></div>
+          <div class="bars"><i style="--h:35%;--i:0"></i><i style="--h:55%;--i:1"></i><i style="--h:45%;--i:2"></i><i style="--h:70%;--i:3"></i><i style="--h:60%;--i:4"></i><i style="--h:85%;--i:5"></i><i style="--h:72%;--i:6"></i><i style="--h:95%;--i:7"></i><i style="--h:80%;--i:8"></i></div>
+          <div class="rows">
+            <div class="rw" style="--i:0">Agendamento · Corte de cabelo<em>Confirmado</em></div>
+            <div class="rw" style="--i:1">Pedido · Entrega no bairro<em class="y">Em preparo</em></div>
+            <div class="rw" style="--i:2">Cliente novo · Cadastro pelo site<em class="b">Novo</em></div>
+          </div>
+        </div>
+        <div class="cap">exemplo ilustrativo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div class="eyebrow">Portfólio</div>
+      <h2>Projetos que a gente <span class="grad-text">já colocou no ar</span></h2>
+      <p>Uma amostra de sites e sistemas criados pela BlueFox IA. Clique para ver cada um funcionando.</p>
+    </div>
+    <div class="pf">
+      <!-- Para adicionar um projeto, copie este modelo (print em img/projetos/, de preferência a página inteira):
+      <a class="pf-card" href="https://endereco-do-site" target="_blank" rel="noopener" data-r>
+        <div class="pf-bar"><i></i><i></i><i></i></div>
+        <div class="pf-shot"><img src="img/projetos/nome.webp" alt="Site do cliente" loading="lazy"></div>
+        <div class="pf-info"><div><h3>Nome do cliente</h3><small>Site · Restaurante</small></div><span class="pf-go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a> -->
+      <div class="pf-card pf-soon" data-r>
+        <div class="pf-bar"><i></i><i></i><i></i></div>
+        <div class="pf-shot"><div><img src="img/fox-logo-512.webp" alt="">Projeto em breve</div></div>
+        <div class="pf-info"><div><h3>Em breve</h3><small>Site</small></div><span class="pf-go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="pf-card pf-soon" data-r style="--d:1">
+        <div class="pf-bar"><i></i><i></i><i></i></div>
+        <div class="pf-shot"><div><img src="img/fox-logo-512.webp" alt="">Projeto em breve</div></div>
+        <div class="pf-info"><div><h3>Em breve</h3><small>Sistema</small></div><span class="pf-go"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <div class="pf-card pf-cta" data-r style="--d:2">
+        <h3>O próximo pode ser <span class="grad-text">o seu.</span></h3>
+        <p>Conta a sua ideia e a gente mostra uma prévia antes de você fechar.</p>
+        <a class="btn btn-primary wa-link mag" href="#">Começar meu projeto</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="como-funciona" class="alt">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div class="eyebrow">Como funciona</div>
       <h2>Simples, rápido e <span class="grad-text">sem complicação</span></h2>
       <p>Você não precisa entender de tecnologia. A gente explica tudo em linguagem simples.</p>
     </div>
-    <div class="steps">
-      <div class="step"><h3>Conversa</h3><p>Você conta pelo WhatsApp como é o seu negócio e o que quer alcançar.</p></div>
-      <div class="step"><h3>Proposta e prévia</h3><p>Mostramos uma proposta clara e, no caso de sites, uma prévia do design.</p></div>
-      <div class="step"><h3>Criação</h3><p>Colocamos tudo no ar com as suas informações, fotos e ajustes.</p></div>
-      <div class="step"><h3>Acompanhamento</h3><p>Seguimos junto: mudanças, novos posts, anúncios e melhorias.</p></div>
+    <div class="tl" id="tl">
+      <div class="tl-fill"></div>
+      <div class="tl-step" data-r><div class="dot">01</div><h3>Conversa</h3><p>Você conta pelo WhatsApp como é o seu negócio e o que quer alcançar.</p></div>
+      <div class="tl-step" data-r style="--d:1"><div class="dot">02</div><h3>Proposta e prévia</h3><p>Mostramos uma proposta clara e uma prévia do design antes de começar.</p></div>
+      <div class="tl-step" data-r style="--d:2"><div class="dot">03</div><h3>Criação</h3><p>Construímos tudo com as suas informações, fotos e ajustes, e colocamos no ar.</p></div>
+      <div class="tl-step" data-r style="--d:3"><div class="dot">04</div><h3>Acompanhamento</h3><p>Seguimos junto: mudanças, novos recursos, posts, anúncios e melhorias.</p></div>
     </div>
   </div>
 </section>
 
 <section id="por-que">
   <div class="wrap why">
-    <div class="why-img"><img src="img/mascote-corpo.webp" alt="Mascote BlueFox IA, uma raposa azul sentada" width="488" height="893" loading="lazy"></div>
-    <div>
+    <div class="why-img" data-r><img src="img/mascote-corpo.webp" alt="Mascote BlueFox IA, uma raposa azul sentada" width="488" height="893" loading="lazy"></div>
+    <div data-r style="--d:1">
       <div class="eyebrow">Por que a BlueFox IA</div>
       <h2>Esperta como uma raposa. <span class="grad-text">Rápida como a IA.</span></h2>
-      <p>Usamos inteligência artificial nos bastidores para entregar mais rápido e com preço justo, sem perder o atendimento próximo e humano.</p>
+      <p class="sub">Usamos inteligência artificial nos bastidores para entregar mais rápido e com preço justo, sem perder o atendimento próximo e humano.</p>
       <div class="points">
-        <div class="point"><strong>Tudo num só lugar</strong><span>Site, IA, redes sociais e anúncios trabalhando juntos.</span></div>
+        <div class="point"><strong>Tudo num só lugar</strong><span>Site, sistema, IA, redes sociais e anúncios trabalhando juntos.</span></div>
         <div class="point"><strong>Linguagem simples</strong><span>Sem termos técnicos. Você entende o que está pagando.</span></div>
         <div class="point"><strong>Para qualquer tamanho</strong><span>Do pequeno comércio do bairro à empresa maior.</span></div>
         <div class="point"><strong>Atendimento online</strong><span>Atendemos negócios de todo o Brasil.</span></div>
       </div>
+      <div class="stack" aria-label="Tecnologias que usamos"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>Python</span><span>Node.js</span><span>APIs</span><span>Cloudflare</span><span>IA</span></div>
     </div>
   </div>
 </section>
 
 <section id="duvidas" class="alt">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div class="eyebrow">Dúvidas frequentes</div>
       <h2>Ficou alguma <span class="grad-text">pergunta?</span></h2>
     </div>
-    <div class="faq">
+    <div class="faq" data-r>
       <details><summary>Preciso ter um domínio (.com.br) para ter um site?</summary><p>Não. O seu site pode ir ao ar em um endereço gratuito. Se quiser um domínio próprio, como seunegocio.com.br, a gente cuida do registro para você (o domínio tem um custo anual à parte).</p></details>
+      <details><summary>Qual a diferença entre um site e um sistema?</summary><p>O site mostra o seu negócio para o mundo e traz clientes. O sistema é a ferramenta de trabalho por trás: controla pedidos, agenda, estoque e clientes. Dá para ter os dois conectados.</p></details>
       <details><summary>Quanto custa?</summary><p>Depende do serviço e do tamanho do projeto. Fale com a gente pelo WhatsApp e mandamos um orçamento sem compromisso.</p></details>
       <details><summary>Quanto tempo demora?</summary><p>Combinamos o prazo antes de começar, de acordo com o que o seu negócio precisa.</p></details>
+      <details><summary>O site fica bom no celular?</summary><p>Sim. Tudo é feito pensando primeiro no celular, que é onde a maioria dos seus clientes vai abrir.</p></details>
       <details><summary>O que é um agente de IA?</summary><p>É um assistente virtual com inteligência artificial que conversa com os seus clientes, responde dúvidas e organiza pedidos, mesmo quando você não está disponível.</p></details>
       <details><summary>Vocês atendem fora de Fortaleza?</summary><p>Sim. Todo o atendimento é online, então atendemos negócios de qualquer lugar do Brasil.</p></details>
     </div>
@@ -332,20 +679,23 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 
 <section class="cta">
   <div class="wrap">
-    <div class="cta-box">
-      <h2>Bora colocar o seu negócio <span class="grad-text">no próximo nível?</span></h2>
-      <p>Chama a BlueFox IA no WhatsApp e conta o que você precisa. O orçamento é sem compromisso.</p>
-      <a class="btn btn-primary wa-link" href="#">Chamar no WhatsApp</a>
+    <div class="cta-box" data-r>
+      <h2>Bora tirar a sua ideia <span class="grad-text">do papel?</span></h2>
+      <p>Chama a BlueFox IA no WhatsApp e conta o que você precisa: site, sistema, IA ou anúncios. O orçamento é sem compromisso.</p>
+      <div class="hero-ctas"><a class="btn btn-primary wa-link mag" href="#">Chamar no WhatsApp</a><a class="btn btn-ghost mag" href="#servicos">Ver serviços</a></div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a href="#" class="brand"><img src="img/fox-logo-512.webp" alt="">BlueFox <span>IA</span></a>
-    <div>Fortaleza, CE · Atendimento em todo o Brasil</div>
-    <div>© <span id="ano">2026</span> BlueFox IA</div>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#" class="brand"><img src="img/fox-logo-512.webp" alt="">BlueFox <span>IA</span></a><p>Sites, sistemas e inteligência artificial para negócios pequenos e grandes.</p></div>
+      <div><h4>Navegação</h4><nav><a href="#servicos">Serviços</a><a href="#sistemas">Sistemas</a><a href="#projetos">Projetos</a><a href="#duvidas">Dúvidas</a></nav></div>
+      <div><h4>Contato</h4><nav><a class="wa-link" href="#">WhatsApp</a><span>Fortaleza, CE</span><span>Atendimento em todo o Brasil</span></nav></div>
+    </div>
+    <div class="foot-end"><span>© <span id="ano">2026</span> BlueFox IA</span><span>Feito com IA e café</span></div>
   </div>
 </footer>
 
@@ -636,6 +986,184 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     if (document.readyState === "complete") load(); else window.addEventListener("load", load);
     requestAnimationFrame(tick);
   })();
+</script>
+
+<script>
+(function(){
+  var root = document.documentElement, calm = root.classList.contains("calm");
+  var sys = document.querySelector(".wa-sys");
+  if (sys) { sys.href = "https://wa.me/558596284102?text=" + encodeURIComponent("Olá! Vim pelo site da BlueFox IA e quero um sistema para o meu negócio."); sys.target = "_blank"; sys.rel = "noopener"; }
+
+  // título: cada palavra sobe de dentro de uma "fenda"
+  document.querySelectorAll("[data-split]").forEach(function(el){
+    var n = 0;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w"><i style="--d:' + (n++) + '">' + w + '</i></span>'; }).join(" ");
+  });
+
+  // palavra que troca no título
+  function startRot(){
+    var rot = document.getElementById("rot"); if (!rot) return;
+    var bs = [].slice.call(rot.children), i = 0;
+    setTimeout(function(){
+      bs[0].classList.add("on");
+      if (calm) return;
+      setInterval(function(){
+        if (document.hidden) return;
+        var a = bs[i]; i = (i + 1) % bs.length; var b = bs[i];
+        a.classList.remove("on"); a.classList.add("off"); b.classList.add("on");
+        setTimeout(function(){ a.style.transition = "none"; a.classList.remove("off"); void a.offsetWidth; a.style.transition = ""; }, 800);
+      }, 2600);
+    }, 900);
+  }
+
+  // abertura: logo, nome e barra carregando; depois a cortina sobe e o site aparece
+  var intro = document.getElementById("intro"), started = false;
+  function go(){
+    if (started) return; started = true;
+    root.classList.add("ready");
+    if (intro) { intro.classList.add("out"); setTimeout(function(){ intro.remove(); }, 1100); }
+    startRot(); startBuild();
+  }
+  if (!intro || root.classList.contains("seen") || calm) { if (intro) intro.remove(); intro = null; requestAnimationFrame(go); }
+  else {
+    try { sessionStorage.setItem("bfx-intro", "1"); } catch(e){}
+    var pct = document.getElementById("introPct"), t0 = performance.now();
+    (function count(now){
+      var p = Math.min(1, Math.max(0, (now - t0 - 200) / 1250)); p = 1 - Math.pow(1 - p, 3);
+      pct.textContent = ("00" + Math.round(p * 100)).slice(-3);
+      if (p < 1 && !started) requestAnimationFrame(count);
+    })(t0);
+    setTimeout(go, 1750);
+    intro.addEventListener("click", go);
+  }
+
+  // fundo do topo: pontos que acendem perto do mouse e uma onda de luz que passa de tempos em tempos
+  (function(){
+    var c = document.getElementById("heroBg"); if (!c || calm) return;
+    var x = c.getContext("2d"), W = 0, H = 0, pts = [], mx = -9999, my = -9999, vis = true, t0 = performance.now();
+    function size(){
+      var r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      pts = []; var g = W < 700 ? 30 : 36;
+      for (var yy = g / 2; yy < H; yy += g) for (var xx = g / 2; xx < W; xx += g) pts.push(xx, yy);
+    }
+    size(); window.addEventListener("resize", size);
+    window.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, {passive:true});
+    new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(c);
+    var ox, oy, maxD;
+    function frame(now){
+      requestAnimationFrame(frame);
+      if (!vis || document.hidden) return;
+      var t = (now - t0) / 1000;
+      ox = W * .72; oy = H * .42; maxD = Math.hypot(W, H);
+      var wave = ((t % 6) / 6) * maxD * 1.1; // onda saindo do lado da janela
+      x.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i += 2) {
+        var px = pts[i], py = pts[i + 1];
+        var dm = Math.hypot(px - mx, py - my), near = dm < 170 ? 1 - dm / 170 : 0;
+        var dw = Math.abs(Math.hypot(px - ox, py - oy) - wave), wv = dw < 60 ? (1 - dw / 60) * .7 : 0;
+        var a = .09 + near * .75 + wv * .45;
+        if (a < .1) { x.fillStyle = "rgba(120,160,255,.09)"; x.fillRect(px - .7, py - .7, 1.4, 1.4); continue; }
+        var push = near * 6, ang = Math.atan2(py - my, px - mx);
+        x.fillStyle = "rgba(" + (near > wv ? "34,211,238" : "90,150,255") + "," + Math.min(1, a).toFixed(3) + ")";
+        var s = 1.4 + near * 2.2 + wv * 1.2;
+        x.fillRect(px + Math.cos(ang) * push - s / 2, py + Math.sin(ang) * push - s / 2, s, s);
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // janela do topo: o código é digitado e o site vai sendo montado ao lado, em ciclo
+  var LINES = [
+    {s:[["t","<header"],["a"," class"],["p","="],["s",'"menu"'],["t",">"]], k:"nav"},
+    {s:[["t","<h1>"],["x","Seu negócio no topo"],["t","</h1>"]], k:"h"},
+    {s:[["t","<p>"],["x","Atendimento rápido, 24h"],["t","</p>"]], k:"p"},
+    {s:[["t","<a"],["a"," href"],["p","="],["s",'"#zap"'],["t",">"],["x","Fale conosco"],["t","</a>"]], k:"btn"},
+    {s:[["t","<section"],["a"," class"],["p","="],["s",'"servicos"'],["t",">"]], k:"cards"},
+    {s:[["c","// agente de IA no site"]], k:null},
+    {s:[["k","ia"],["p","."],["f","atender"],["p","("],["s",'"clientes"'],["p",")"]], k:"chat"},
+    {s:[["c","$ "],["f","publicar"],["p"," --"],["a","site"]], k:"toast"}
+  ];
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  var buildOn = false;
+  function startBuild(){
+    var code = document.getElementById("code"), bw = document.getElementById("bw"); if (!code || !bw || buildOn) return; buildOn = true;
+    var items = {}; bw.querySelectorAll("[data-k]").forEach(function(el){ items[el.getAttribute("data-k")] = el; });
+    var vis = true; new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(bw);
+    function render(li, ch, caret){
+      var out = "";
+      for (var i = 0; i <= li && i < LINES.length; i++) {
+        var left = i < li ? 1e9 : ch, h = "";
+        LINES[i].s.forEach(function(sg){ if (left <= 0) return; var t = sg[1].slice(0, left); left -= sg[1].length; h += '<span class="tk-' + sg[0] + '">' + esc(t) + "</span>"; });
+        out += '<span class="ln"><span class="n">' + (i + 1) + "</span>" + h + (i === li && caret ? '<span class="caret"></span>' : "") + "</span>";
+      }
+      code.innerHTML = out;
+    }
+    function len(l){ return l.s.reduce(function(a, s){ return a + s[1].length; }, 0); }
+    if (calm) { render(LINES.length - 1, 1e9, false); Object.keys(items).forEach(function(k){ if (k !== "toast") items[k].classList.add("on"); }); return; }
+    var li = 0, ch = 0;
+    function step(){
+      if (!vis || document.hidden) return setTimeout(step, 400);
+      var L = LINES[li];
+      if (ch < len(L)) { ch += 1 + (Math.random() < .3 ? 1 : 0); render(li, ch, true); return setTimeout(step, 26 + Math.random() * 30); }
+      if (L.k && items[L.k]) items[L.k].classList.add("on");
+      li++; ch = 0;
+      if (li < LINES.length) { render(li, 0, true); return setTimeout(step, 260); }
+      render(LINES.length - 1, 1e9, false);
+      setTimeout(function(){ // recomeça
+        Object.keys(items).forEach(function(k){ items[k].classList.remove("on"); });
+        setTimeout(function(){ li = 0; ch = 0; render(0, 0, true); setTimeout(step, 500); }, 700);
+      }, 3600);
+    }
+    render(0, 0, true); setTimeout(step, 900);
+
+    // a janela inclina um pouco seguindo o mouse
+    var hero = document.querySelector(".hero");
+    if (hero && window.matchMedia("(hover:hover)").matches) {
+      hero.addEventListener("pointermove", function(e){
+        var r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+        bw.style.setProperty("--ry", (-7 + nx * 10).toFixed(2) + "deg"); bw.style.setProperty("--rx", (4 - ny * 8).toFixed(2) + "deg");
+      });
+      hero.addEventListener("pointerleave", function(){ bw.style.removeProperty("--ry"); bw.style.removeProperty("--rx"); });
+    }
+  }
+
+  // elementos aparecem ao rolar
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.15, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll("[data-r]").forEach(function(el){ io.observe(el); });
+
+  // luz que segue o mouse nos cartões de serviço
+  document.querySelectorAll(".bx").forEach(function(b){
+    b.addEventListener("pointermove", function(e){ var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  });
+
+  // botões "magnéticos"
+  if (!calm && window.matchMedia("(hover:hover)").matches) document.querySelectorAll(".mag").forEach(function(b){
+    b.addEventListener("pointermove", function(e){ var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + "px)"; });
+    b.addEventListener("pointerleave", function(){ b.style.transform = ""; });
+  });
+
+  // automações: as etapas acendem uma por vez
+  (function(){
+    var nds = document.querySelectorAll("#flow .nd"), i = 0; if (!nds.length || calm) return;
+    setInterval(function(){ if (document.hidden) return; nds.forEach(function(n, j){ n.classList.toggle("lit", j === i); }); i = (i + 1) % nds.length; }, 1200);
+  })();
+
+  // topo fica sólido ao rolar, barra de progresso e linha do "como funciona"
+  var header = document.getElementById("top"), bar = document.getElementById("progress"), tl = document.getElementById("tl");
+  var steps = tl ? tl.querySelectorAll(".tl-step") : [];
+  function onScroll(){
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle("solid", y > 30);
+    bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0).toFixed(4) + ")";
+    if (tl) {
+      var r = tl.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .8 - r.top) / (r.height + innerHeight * .25)));
+      tl.style.setProperty("--p", p.toFixed(3));
+      steps.forEach(function(s, j){ s.classList.toggle("on", p >= j / (steps.length - 1) - .02); });
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
 </script>
 </body>
 </html>

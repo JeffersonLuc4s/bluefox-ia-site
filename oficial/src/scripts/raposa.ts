@@ -102,6 +102,8 @@ function iniciar(fox: HTMLButtonElement) {
       else some = !fora;
     }
     fox.classList.toggle("some", some);
+    // invisível também sai do Tab e do leitor de tela
+    if (modo === "canto") { fox.tabIndex = some ? -1 : 0; fox.setAttribute("aria-hidden", String(some)); }
     if (some && document.activeElement === fox) fox.blur();
   }
 

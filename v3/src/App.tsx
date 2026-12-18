@@ -1,4 +1,6 @@
 import { Toaster } from "sonner";
+import { MotionConfig } from "motion/react";
+import { lazy, Suspense } from "react";
 import { Nav } from "./sections/Nav";
 import { Hero } from "./sections/Hero";
 import { Marquee } from "./sections/Marquee";
@@ -12,8 +14,13 @@ import { Faq } from "./sections/Faq";
 import { FinalCta, Footer } from "./sections/Footer";
 import { PaletteProvider } from "./ui/Palette";
 
+// chave de dados de teste: só existe no modo dev
+const DataToggle = import.meta.env.DEV ? lazy(() => import("./dev/DataToggle")) : null;
+
 export function App() {
   return (
+    // movimento reduzido no aparelho: Motion tira deslocamentos e mantém só opacidade
+    <MotionConfig reducedMotion="user">
     <PaletteProvider>
       <a className="skip" href="#conteudo">Pular para o conteúdo</a>
       <Nav />
@@ -30,6 +37,7 @@ export function App() {
         <FinalCta />
       </main>
       <Footer />
+      {DataToggle && <Suspense fallback={null}><DataToggle /></Suspense>}
       <Toaster
         position="bottom-center"
         offset={24}
@@ -37,5 +45,6 @@ export function App() {
         toastOptions={{ className: "bf-toast" }}
       />
     </PaletteProvider>
+    </MotionConfig>
   );
 }

@@ -38,7 +38,20 @@ export function Services() {
                   </Tabs.Tab>
                 );
               })}
-              <Tabs.Indicator className="svc-ind" />
+              {/* cópia escura das abas, recortada (clip-path) na aba ativa: troca de cor sem emenda e sem animar largura */}
+              <Tabs.Indicator className="svc-ind" renderBeforeHydration>
+                <span className="svc-ind-clone" aria-hidden="true">
+                  {services.map((s) => {
+                    const Icon = serviceIcon[s.id];
+                    return (
+                      <span key={s.id} className="svc-tab svc-tab-clone">
+                        <Icon width={17} height={17} />
+                        {s.tab}
+                      </span>
+                    );
+                  })}
+                </span>
+              </Tabs.Indicator>
             </Tabs.List>
           </div>
 

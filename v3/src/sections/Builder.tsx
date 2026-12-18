@@ -99,7 +99,7 @@ export function Builder() {
             </span>
           </div>
 
-          <motion.ul className="summary-list" layout transition={{ duration: 0.3, ease }}>
+          <motion.ul className="summary-list" layout transition={{ duration: 0.25, ease }}>
             <AnimatePresence mode="popLayout" initial={false}>
               {needs.length === 0 && (
                 <motion.li key="vazio" className="summary-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>

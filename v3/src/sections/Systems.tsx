@@ -75,7 +75,7 @@ export function Systems() {
                       go(v);
                     }}
                   >
-                    {view === v && <motion.span layoutId="app-nav-bg" className="app-nav-bg" transition={{ type: "spring", bounce: 0, duration: 0.35 }} />}
+                    {view === v && <motion.span layoutId="app-nav-bg" className="app-nav-bg" transition={{ type: "spring", bounce: 0, duration: 0.3 }} />}
                     <span className="app-nav-label">{v}</span>
                   </button>
                 ))}

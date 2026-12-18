@@ -96,7 +96,12 @@ export const faq = [
  * Enquanto a lista estiver vazia, aparecem cartões "Em breve".
  */
 export type Project = { name: string; kind: string; url?: string; image: string; tags: string[] };
-export const projects: Project[] = [];
+// 4burgers e The Barber Linares são projetos fictícios (o próprio site avisa): ficam como "Projeto conceito".
+export const projects: Project[] = [
+  { name: "Colégio Ipuense", kind: "Site institucional", url: "https://colegioipuense.com.br", image: "img/portfolio/colegio-ipuense.webp", tags: ["Escola", "Ipu-CE"] },
+  { name: "The Barber Linares", kind: "Projeto conceito", url: "https://the-barber-linares.vercel.app", image: "img/portfolio/the-barber-linares.webp", tags: ["Barbearia", "Agenda pelo WhatsApp"] },
+  { name: "4burgers", kind: "Projeto conceito", url: "https://4burgers.vercel.app", image: "img/portfolio/4burgers.webp", tags: ["Hamburgueria", "Pedido pelo WhatsApp"] },
+];
 
 export const sections = [
   { id: "servicos", label: "Serviços" },

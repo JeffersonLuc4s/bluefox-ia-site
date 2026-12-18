@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { WA_CONVERSA } from "../data/site";
+---
+<Base titulo="Página não encontrada | BlueFox IA" descricao="Essa página não existe ou mudou de endereço." semRaposa>
+  <section class="bg-marinho p404">
+    <div class="container-bf grade items-center gap-y-8 py-12">
+      <img class="p404-raposa col-span-4 md:col-span-8 lg:order-2 lg:col-span-4 lg:col-start-9" src="/raposa/raposa-olha-baixo.webp" alt="" width="560" height="888" decoding="async" />
+      <div class="col-span-4 md:col-span-8 lg:order-1 lg:col-span-7">
+        <h1 class="max-w-[16ch] text-display font-extrabold">Farejei tudo e não achei essa página.</h1>
+        <p class="mt-5 max-w-[46ch] text-corpo-lg text-claro-2">O endereço pode ter mudado. Volte para o começo ou fale direto com a gente.</p>
+        <div class="acoes">
+          <a class="btn btn-claro" href="/">Voltar para o início</a>
+          <a class="link-sec" href={WA_CONVERSA} target="_blank" rel="noopener">Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

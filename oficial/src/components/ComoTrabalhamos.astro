@@ -1,0 +1,46 @@
+---
+interface Props { curto?: boolean; titulo?: string; intro?: string }
+const { curto = false, titulo = "Do primeiro oi ao site no ar", intro = "Você não precisa entender de tecnologia. A sua parte é contar como o negócio funciona." } = Astro.props;
+const etapas = [
+  { nome: "Conversa", voce: "Conta pelo WhatsApp como é o negócio e o que está travando.", gente: "Faz as perguntas certas e diz o que vale a pena fazer primeiro." },
+  { nome: "Proposta com prévia", voce: "Vê como vai ficar antes de fechar.", gente: "Manda uma proposta clara, com preço e prazo, e uma prévia do design." },
+  { nome: "Criação", voce: "Manda fotos e informações e revisa.", gente: "Constrói, testa no celular e coloca no ar." },
+  { nome: "Acompanhamento", voce: "Pede ajustes quando precisar.", gente: "Continua de olho: mudanças, melhorias e suporte.", confirmar: true },
+];
+const id = curto ? "como-funciona" : "como-trabalhamos";
+---
+<section id={id} class:list={["bg-marinho py-secao", { "secao-linha": curto }]} aria-labelledby={`${id}-titulo`}>
+  <div class="container-bf">
+    <div class="grade">
+      <div class="col-span-4 md:col-span-8 lg:col-span-7">
+        <h2 id={`${id}-titulo`} class="text-h2 font-extrabold">{titulo}</h2>
+        {intro && <p class="mt-5 max-w-[52ch] text-corpo-lg text-claro-2">{intro}</p>}
+      </div>
+    </div>
+    <div class="etapas relative mt-12 lg:mt-16" role="table" aria-label="Etapas: o que você faz e o que a gente faz">
+      <div role="rowgroup" class="etapas-cab hidden md:block">
+        <div role="row" class="etapa-linha !border-t-0 !py-0 pb-3">
+          <span role="columnheader" class="etapa-nome-col sr-only">Etapa</span>
+          <span role="columnheader" class="etapa-voce text-meta text-claro-2">Você</span>
+          <span role="columnheader" class="etapa-gente text-meta text-claro-2">A gente</span>
+        </div>
+      </div>
+      <div role="rowgroup">
+        {etapas.map((e) => (
+          <div role="row" class="etapa-linha">
+            <h3 role="rowheader" class="etapa-nome-col text-h4 font-bold">{e.nome}</h3>
+            <div role="cell" class="etapa-voce">
+              <span class="text-meta text-claro-2 md:sr-only">Você</span>
+              <p class="text-corpo-lg">{e.voce}</p>
+            </div>
+            <div role="cell" class="etapa-gente">
+              <span class="text-meta text-claro-2 md:sr-only">A gente</span>
+              <p class="text-corpo-lg">{e.gente} {e.confirmar && <span class="preencher">[CONFIRMAR o que está incluso]</span>}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      {!curto && <img class="etapas-raposa" src="/raposa/raposa-olha-esquerda.webp" alt="" width="560" height="888" loading="lazy" decoding="async" />}
+    </div>
+  </div>
+</section>

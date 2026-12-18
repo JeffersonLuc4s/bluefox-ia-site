@@ -1,0 +1,14 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { img: ImageMetadata; alt: string; endereco: string; sizes: string; prioridade?: boolean; class?: string }
+const { img, alt, endereco, sizes, prioridade = false, class: cls = "" } = Astro.props;
+const larguras = [480, 800, 1200, img.width].filter((w, i, a) => w <= img.width && a.indexOf(w) === i);
+---
+<div class:list={["moldura-nav", cls]}>
+  <div class="barra" aria-hidden="true">{endereco}</div>
+  <div class="tela">
+    <Picture src={img} alt={alt} formats={["avif", "webp"]} widths={larguras} sizes={sizes}
+      loading={prioridade ? "eager" : "lazy"} fetchpriority={prioridade ? "high" : "auto"} decoding="async" />
+  </div>
+</div>

@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/marca/bluefox-logo-512.png";
+import { servicos } from "../data/servicos";
+import { projetos } from "../data/projetos";
+import { EMPRESA, WA_CONVERSA } from "../data/site";
+---
+<footer class="bg-marinho text-peito">
+  <div class="container-bf border-t border-linha-escura py-16 lg:py-20">
+    <div class="grade gap-y-12">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <a href="/" class="inline-flex items-center gap-3 rounded-[10px]" aria-label="BlueFox IA, página inicial">
+          <Image src={logo} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-[10px]" />
+          <span class="font-display text-xl font-bold">BlueFox IA</span>
+        </a>
+        <p class="mt-4 max-w-[34ch] text-claro-2">BlueFox IA · Fortaleza, CE · Atendimento em todo o Brasil</p>
+      </div>
+      <nav aria-label="Serviços" class="col-span-2 md:col-span-3 lg:col-span-3">
+        <h2 class="font-sans text-pequeno font-bold text-peito">Serviços</h2>
+        <ul class="mt-4 space-y-1 text-claro-2">
+          {servicos.map((s) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/servicos/${s.slug}`}>{s.nome}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-label="Trabalhos" class="col-span-2 md:col-span-2 lg:col-span-2">
+        <h2 class="font-sans text-pequeno font-bold text-peito">Trabalhos</h2>
+        <ul class="mt-4 space-y-1 text-claro-2">
+          {projetos.map((p) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/trabalhos/${p.slug}`}>{p.nome}</a></li>)}
+        </ul>
+      </nav>
+      <div class="col-span-4 md:col-span-3 lg:col-span-3">
+        <h2 class="font-sans text-pequeno font-bold text-peito">Contato</h2>
+        <ul class="mt-4 space-y-1 text-claro-2">
+          <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={WA_CONVERSA} target="_blank" rel="noopener">WhatsApp {EMPRESA.whatsappVisivel}<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={EMPRESA.instagramUrl} target="_blank" rel="noopener">Instagram @{EMPRESA.instagram}<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-peito" href="/privacidade">Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-2 border-t border-linha-escura pt-6 text-meta text-claro-2 md:flex-row md:justify-between">
+      <p>© 2026 BlueFox IA</p>
+      <p>CNPJ: {EMPRESA.cnpj || <span class="preencher">[PREENCHER, se houver]</span>}</p>
+    </div>
+  </div>
+</footer>

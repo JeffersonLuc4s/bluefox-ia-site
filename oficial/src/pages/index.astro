@@ -1,0 +1,179 @@
+---
+import Base from "../layouts/Base.astro";
+import IconeWhats from "../components/IconeWhats.astro";
+import MolduraNav from "../components/MolduraNav.astro";
+import MolduraCel from "../components/MolduraCel.astro";
+import RaposaBotao from "../components/RaposaBotao.astro";
+import DemoChat from "../components/DemoChat.astro";
+import ComoTrabalhamos from "../components/ComoTrabalhamos.astro";
+import Duvidas from "../components/Duvidas.astro";
+import ChamadaFinal from "../components/ChamadaFinal.astro";
+import { projetos, metaProjeto } from "../data/projetos";
+import { WA_ORCAMENTO, WA_AGENTE } from "../data/site";
+
+const [colegio, barber, burgers] = projetos;
+const duvidas = [
+  { p: "Quanto custa?", r: "Depende do que o seu negócio precisa. [PREENCHER: faixa de preço ou \"a partir de R$ ...\"] Você recebe uma proposta com o valor fechado antes de começar, sem compromisso." },
+  { p: "Quanto tempo demora?", r: "[PREENCHER: prazo médio de um site e de um agente]. O prazo fica escrito na proposta, antes de começar." },
+  { p: "Preciso ter domínio (.com.br)?", r: "Não precisa ter antes. Se quiser um endereço próprio, como seunegocio.com.br, a gente ajuda a registrar. O domínio tem um custo anual à parte. [CONFIRMAR se fica no nome do cliente]" },
+  { p: "E a manutenção depois que o site vai ao ar?", r: "[PREENCHER: como funciona: plano mensal, por pedido ou incluída por um período]" },
+  { p: "Vocês atendem fora de Fortaleza?", r: "Sim. O atendimento é todo online, pelo WhatsApp, para qualquer cidade do Brasil." },
+  { p: "O que é um agente de IA?", r: "É um assistente que conversa com os seus clientes no WhatsApp, responde as dúvidas mais comuns e passa para você o que precisa de uma pessoa. Ele segue as regras que você define." },
+];
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: duvidas.filter((d) => !d.r.includes("[")).map((d) => ({ "@type": "Question", name: d.p, acceptedAnswer: { "@type": "Answer", text: d.r } })),
+};
+---
+<Base
+  titulo="BlueFox IA | Criação de sites e agentes de IA para WhatsApp em Fortaleza"
+  descricao="Criação de sites em Fortaleza, agente de IA para WhatsApp, automações, sistemas e anúncios para negócios de todo o Brasil. Orçamento sem compromisso pelo WhatsApp."
+  raposaNaAbertura
+  ld={[faqLd]}
+>
+  <!-- 11.1 Abertura -->
+  <section class="abertura" data-abertura aria-labelledby="abertura-titulo">
+    <div class="container-bf abertura-caixa">
+      <div class="abertura-texto">
+        <h1 id="abertura-titulo" class="text-display font-extrabold">Seu negócio encontrado no Google e respondendo no WhatsApp.</h1>
+        <p class="abertura-apoio text-corpo-lg text-claro-2">Sites, agentes de IA, automações, sistemas e anúncios. Feitos em Fortaleza, para negócios de todo o Brasil.</p>
+        <div class="abertura-acoes">
+          <a class="btn btn-claro" href={WA_ORCAMENTO} target="_blank" rel="noopener" data-olhar><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="link-sec" href="#trabalhos" data-olhar>Ver trabalhos</a>
+        </div>
+        <p class="abertura-legenda text-meta text-claro-2">Site real: Colégio Ipuense, escola de Ipu (CE) desde 1952. <a class="link text-peito" href="/trabalhos/colegio-ipuense">Ver o projeto</a></p>
+      </div>
+      <div class="cena no-escuro">
+        <a class="cena-nav moldura-link" href="/trabalhos/colegio-ipuense" data-olhar data-olhar-padrao aria-label="Ver o projeto do Colégio Ipuense">
+          <MolduraNav img={colegio.desk} alt={colegio.altDesk} endereco={colegio.endereco} sizes="(min-width: 1024px) 600px, (min-width: 768px) 510px, 1px" prioridade />
+        </a>
+        <a class="cena-cel moldura-link" href="/trabalhos/colegio-ipuense" data-olhar tabindex="-1" aria-hidden="true">
+          <MolduraCel img={colegio.celular[0].img} alt="" sizes="(min-width: 1024px) 168px, (min-width: 768px) 132px, 128px" prioridade />
+        </a>
+        <div class="vaga" data-raposa-casa>
+          <img class="pose-fixa" src="/raposa/raposa-olha-direita.webp" alt="" width="560" height="888" decoding="async" />
+          <RaposaBotao naAbertura />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11.2 Trabalhos -->
+  <section id="trabalhos" class="claro trabalhos" aria-labelledby="trabalhos-titulo">
+    <div class="container-bf">
+      <div class="grade">
+        <h2 id="trabalhos-titulo" class="col-span-4 md:col-span-8 lg:col-span-7 text-h2 font-extrabold">Sites que já estão no ar</h2>
+        <p class="col-span-4 md:col-span-7 lg:col-span-6 mt-5 text-corpo-lg text-escuro-2">Um cliente real e dois projetos conceito, feitos do zero para mostrar o que dá para fazer no seu ramo. Abra e navegue: são sites de verdade.</p>
+      </div>
+
+      <div class="projetos">
+      {[colegio, barber, burgers].map((p, i) => {
+        const v = ["colegio", "barber", "burgers"][i];
+        return (
+          <article class:list={["proj", `proj--${v}`]} aria-labelledby={`proj-${p.slug}`}>
+            <div class:list={["pm", `pm--${v}`]} data-olhar-projeto>
+              <a class="pm-nav moldura-link" href={`/trabalhos/${p.slug}`} data-olhar aria-label={`Ver o projeto ${p.nome}`}>
+                <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes={v === "burgers" ? "(min-width: 1024px) 300px, (min-width: 768px) 420px, 220px" : "(min-width: 768px) 690px, 220px"} />
+              </a>
+              <a class="pm-cel moldura-link" href={`/trabalhos/${p.slug}`} data-olhar tabindex="-1" aria-hidden="true">
+                <MolduraCel img={p.celular[0].img} alt="" sizes={v === "burgers" ? "(min-width: 768px) 260px, 200px" : "(min-width: 1024px) 220px, (min-width: 768px) 160px, 200px"} />
+              </a>
+            </div>
+            <div class="pt">
+              <p class="text-meta text-escuro-2">{metaProjeto(p)}</p>
+              <h3 id={`proj-${p.slug}`} class="mt-2 text-h3 font-bold">{p.nome}</h3>
+              <dl class="pt-dl">
+                <div><dt>Desafio</dt><dd>{p.desafio} {v === "colegio" && <span class="preencher">[CONFIRMAR]</span>}</dd></div>
+                <div><dt>O que fizemos</dt><dd>{p.feito}</dd></div>
+              </dl>
+              {p.nota && <p class="pt-nota text-pequeno text-escuro-2">Projeto conceito: {p.nota}.</p>}
+              <p class="pt-links">
+                <a class="link-seta" href={p.url} target="_blank" rel="noopener">{v === "colegio" ? `Visitar ${p.endereco}` : "Visitar o site"} <span class="seta" aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
+                <a class="link-seta" href={`/trabalhos/${p.slug}`}>{v === "colegio" ? "Ver o projeto completo" : "Ver o projeto"} <span class="seta" aria-hidden="true">→</span></a>
+              </p>
+            </div>
+          </article>
+        );
+      })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11.3 Serviços -->
+  <section id="servicos" class="bg-marinho py-secao servicos" aria-labelledby="servicos-titulo">
+    <div class="container-bf">
+      <div class="grade">
+        <h2 id="servicos-titulo" class="col-span-4 md:col-span-8 text-h2 font-extrabold">O que está travando o seu negócio?</h2>
+        <p class="col-span-4 md:col-span-6 mt-5 text-corpo-lg text-claro-2">Comece pelo problema. A gente mostra o que resolve.</p>
+      </div>
+
+      <div class="grade srv-bloco srv-ab">
+        <div class="srv-a">
+          <h3 class="frase-problema text-frase-xl font-bold">Ninguém me acha no Google.</h3>
+          <p class="mt-5 max-w-[46ch] text-corpo-lg text-claro-2">Um site rápido, bonito no celular e escrito para quem procura o que você vende na sua cidade. Com botão direto para o seu WhatsApp.</p>
+          <a class="link-seta mt-4" href="/servicos/sites">Ver o serviço de sites <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <div class="srv-b">
+          <h3 class="frase-problema text-frase font-bold">Demoro para responder cliente.</h3>
+          <div class="srv-mini" role="group" aria-label="Exemplo de conversa">
+            <p class="balao balao-cliente"><span class="sr-only">Cliente: </span>Vocês abrem domingo?<span class="hora">23:41</span></p>
+            <p class="balao balao-agente"><span class="sr-only">Agente: </span>Abrimos sim, das 8h às 12h. Quer que eu reserve um horário?<span class="hora">23:41</span></p>
+            <p class="text-meta text-claro-2">exemplo</p>
+          </div>
+          <p class="mt-5 text-corpo text-claro-2">Um agente de IA atende no seu WhatsApp a qualquer hora, responde as dúvidas mais comuns e passa para você o que precisa de uma pessoa.</p>
+          <a class="link-seta mt-3" href="/servicos/agente-de-ia-whatsapp">Ver o serviço de agentes de IA <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="grade srv-bloco srv-c">
+        <div class="srv-c-texto">
+          <h3 class="frase-problema text-frase font-bold">Faço tudo na mão.</h3>
+          <p class="mt-4 text-corpo-lg text-claro-2">Automação faz o trabalho repetido por você. Você para de copiar e colar.</p>
+          <a class="link-seta mt-3" href="/servicos/automacoes">Ver o serviço de automações <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <ol class="srv-fluxo" aria-label="Exemplo de automação">
+          <li>Chega uma mensagem</li>
+          <li>vira pedido na planilha</li>
+          <li>o cliente recebe a confirmação</li>
+        </ol>
+      </div>
+
+      <div class="grade srv-bloco srv-de">
+        <div class="srv-d">
+          <h3 class="frase-problema text-frase font-bold">Minha planilha não dá mais conta.</h3>
+          <p class="mt-4 text-corpo-lg text-claro-2">Um sistema do jeito que o seu negócio funciona: pedidos, agenda, estoque e clientes num lugar só, no computador e no celular.</p>
+          <a class="link-seta mt-3" href="/servicos/sistemas">Ver o serviço de sistemas <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <div class="srv-e">
+          <h3 class="frase-problema text-frase-xl font-bold">Preciso de mais clientes.</h3>
+          <p class="mt-5 max-w-[52ch] text-corpo-lg text-claro-2">Anúncios no Instagram, no Facebook e no Google para quem está perto e procura o que você vende. Você vê quanto gastou e o que voltou. Ninguém pode garantir resultado, e a gente não promete.</p>
+          <a class="link-seta mt-4" href="/servicos/trafego-pago">Ver o serviço de tráfego pago <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11.4 Demonstração -->
+  <section id="demonstracao" class="bg-noite py-secao" aria-labelledby="demo-titulo">
+    <div class="container-bf grade items-center gap-y-12">
+      <div class="col-span-4 md:col-span-8 lg:col-span-5">
+        <h2 id="demo-titulo" class="text-h2 font-extrabold">Veja um agente de IA atendendo</h2>
+        <p class="mt-5 max-w-[46ch] text-corpo-lg text-claro-2">Este é um exemplo com uma empresa fictícia, a Padaria Pão da Esquina. Repare: o agente responde na hora, não inventa preço e chama uma pessoa quando precisa.</p>
+        <a class="link-seta mt-4" href={WA_AGENTE} target="_blank" rel="noopener">Quero um agente assim <span class="seta" aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+      <div class="col-span-4 md:col-span-6 lg:col-span-5 lg:col-start-7">
+        <DemoChat />
+      </div>
+    </div>
+  </section>
+
+  <!-- 11.5 Como trabalhamos -->
+  <ComoTrabalhamos />
+
+  <!-- 11.6 Dúvidas -->
+  <Duvidas titulo="Perguntas que todo dono faz" itens={duvidas} />
+
+  <!-- 11.7 Chamada final -->
+  <ChamadaFinal />
+</Base>

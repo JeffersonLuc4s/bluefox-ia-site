@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/marca/bluefox-logo-512.png";
+import IconeWhats from "./IconeWhats.astro";
+import { NAV, WA_CONVERSA, WA_ORCAMENTO } from "../data/site";
+const naHome = Astro.url.pathname === "/";
+---
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <div class="container-bf flex h-full items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-3 rounded-[10px]" aria-label="BlueFox IA, página inicial">
+      <Image src={logo} alt="" width={36} height={36} densities={[1, 2]} class="size-8 rounded-[10px] md:size-9" loading="eager" />
+      <span class="font-display text-[1.125rem] font-bold tracking-[-0.01em] md:text-xl">BlueFox IA</span>
+    </a>
+    <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
+      {NAV.map((n) => <a class="nav-link" href={naHome ? `#${n.id}` : n.href} data-secao={n.id}>{n.rotulo}</a>)}
+      <a class="btn btn-claro btn-compacto" href={WA_CONVERSA} target="_blank" rel="noopener" data-olhar><IconeWhats />Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+    </nav>
+    <div class="flex items-center gap-2 lg:hidden">
+      <a class="btn btn-claro btn-compacto hidden md:inline-flex" href={WA_CONVERSA} target="_blank" rel="noopener"><IconeWhats />Chamar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+      <button type="button" class="menu-botao -mr-2 grid min-h-11 min-w-11 place-items-center rounded-[10px] px-2 font-semibold" aria-expanded="false" aria-controls="menu-cel" data-menu>Menu</button>
+    </div>
+  </div>
+</header>
+<div id="menu-cel" class="menu-cel" aria-label="Menu" inert>
+  <nav aria-label="Menu do celular" class="flex flex-col">
+    {NAV.map((n) => <a class="grande" href={naHome ? `#${n.id}` : n.href} data-fecha-menu>{n.rotulo}</a>)}
+  </nav>
+  <a class="btn btn-claro mt-auto w-full" href={WA_ORCAMENTO} target="_blank" rel="noopener" data-fecha-menu><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+</div>

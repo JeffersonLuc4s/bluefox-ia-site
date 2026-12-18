@@ -1,0 +1,28 @@
+---
+// Conversa de exemplo (empresa fictícia). Toca uma vez quando o painel aparece.
+const msgs = [
+  { quem: "cliente", h: "21:47", t: "Boa noite! Vocês fazem bolo de aniversário por encomenda?" },
+  { quem: "agente", h: "21:47", t: "Boa noite! Fazemos sim. Para qual dia seria e para quantas pessoas, mais ou menos?" },
+  { quem: "cliente", h: "21:48", t: "Sábado, umas 20 pessoas. Quanto fica?" },
+  { quem: "agente", h: "21:48", t: "Temos chocolate, ninho com morango e coco. O valor depende do sabor e da decoração, então vou passar o seu pedido para a Ana, da confeitaria, confirmar com você amanhã cedo. Pode ser?" },
+  { quem: "cliente", h: "21:49", t: "Pode sim, obrigada!" },
+  { quem: "agente", h: "21:49", t: "Combinado! Anotei: bolo para sábado, umas 20 pessoas. A Ana te chama aqui amanhã a partir das 7h." },
+];
+---
+<div class="demo-painel" data-demo>
+  <div class="demo-topo">
+    <p class="font-display text-[1.0625rem] font-bold">Padaria Pão da Esquina</p>
+    <p class="text-meta text-claro-2">Exemplo · empresa fictícia</p>
+  </div>
+  <ol class="demo-lista" data-estado="pronto" aria-label="Conversa de exemplo">
+    {msgs.map((m) => (
+      <li class="demo-item" data-quem={m.quem}>
+        {m.quem === "agente" && <span class="digitando pontos" aria-hidden="true"><i></i><i></i><i></i><span class="txt">escrevendo</span></span>}
+        <p class:list={["balao", m.quem === "cliente" ? "balao-cliente" : "balao-agente"]}>
+          <span class="sr-only">{m.quem === "cliente" ? "Cliente" : "Agente"}: </span>{m.t}<span class="hora">{m.h}</span>
+        </p>
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="demo-denovo link-sec" data-demo-denovo>Ver de novo</button>
+</div>

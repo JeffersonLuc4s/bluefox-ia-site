@@ -1,0 +1,13 @@
+---
+// A raposa viva (uma só por página). Na abertura da página inicial ela nasce dentro da vaga;
+// nas outras páginas nasce já no canto. O script raposa.ts cuida do olhar, do salto e do clique.
+interface Props { naAbertura?: boolean }
+const { naAbertura = false } = Astro.props;
+---
+<button id="raposa" type="button" class:list={["raposa", naAbertura ? "na-abertura" : "solta no-canto some"]}
+  aria-label="Conversar com a raposa da BlueFox" aria-haspopup="dialog" aria-controls="chat" aria-expanded="false"
+  tabindex={naAbertura ? -1 : 0} aria-hidden={naAbertura ? "true" : "false"}>
+  <img class="pose" src={naAbertura ? "/raposa/raposa-olha-direita.webp" : "/raposa/raposa-frente.webp"} alt="" width="560" height="888" decoding="async" />
+  <canvas aria-hidden="true"></canvas>
+  <span class="dica" aria-hidden="true">Conversar</span>
+</button>

@@ -1,0 +1,99 @@
+---
+import Base from "../../layouts/Base.astro";
+import MolduraNav from "../../components/MolduraNav.astro";
+import ComoTrabalhamos from "../../components/ComoTrabalhamos.astro";
+import DemoChat from "../../components/DemoChat.astro";
+import Duvidas from "../../components/Duvidas.astro";
+import ChamadaFinal from "../../components/ChamadaFinal.astro";
+import IconeWhats from "../../components/IconeWhats.astro";
+import { servicos, type Servico } from "../../data/servicos";
+import { projetos, metaProjeto } from "../../data/projetos";
+
+export function getStaticPaths() {
+  return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+interface Props { s: Servico }
+const { s } = Astro.props;
+const nomeMinusculo = s.nome.toLowerCase();
+const perguntasProntas = s.duvidas.filter((d) => !d.r.includes("["));
+const ld: Record<string, unknown>[] = [{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: s.h1,
+  description: s.descricao,
+  provider: { "@id": new URL("/#empresa", Astro.site).href },
+  areaServed: { "@type": "Country", name: "Brasil" },
+}];
+if (perguntasProntas.length) {
+  ld.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: perguntasProntas.map((d) => ({ "@type": "Question", name: d.p, acceptedAnswer: { "@type": "Answer", text: d.r } })),
+  });
+}
+---
+<Base titulo={s.titulo} descricao={s.descricao} ld={ld}>
+  <section class="bg-marinho pagina-topo" data-abertura aria-labelledby="srv-titulo">
+    <div class="container-bf grade">
+      <div class="col-span-4 md:col-span-8 lg:col-span-9">
+        <p class="text-frase text-claro-2">“{s.frase}”</p>
+        <h1 id="srv-titulo" class="mt-5 max-w-[20ch] text-display font-extrabold">{s.h1}</h1>
+        <p class="mt-5 max-w-[56ch] text-corpo-lg text-claro-2">{s.intro}</p>
+        <div class="acoes">
+          <a class="btn btn-claro" href={s.whats} target="_blank" rel="noopener" data-olhar><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro py-secao" aria-labelledby="recebe-titulo">
+    <div class="container-bf grade gap-y-8">
+      <div class="col-span-4 md:col-span-8 lg:col-span-4">
+        <h2 id="recebe-titulo" class="text-h2 font-extrabold">O que você recebe</h2>
+      </div>
+      <ul class="recebe col-span-4 md:col-span-8 lg:col-span-8">
+        {s.recebe.map((r) => (
+          <li><h3 class="text-h4 font-bold">{r.t}</h3><p class="text-corpo-lg text-escuro-2">{r.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ComoTrabalhamos curto titulo="Como funciona" intro="" />
+
+  {s.relacionados === "projetos" && (
+    <section class="claro py-secao" aria-labelledby="rel-titulo">
+      <div class="container-bf">
+        <h2 id="rel-titulo" class="text-h2 font-extrabold">Trabalhos relacionados</h2>
+        <ul class="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {projetos.map((p) => (
+            <li data-olhar-projeto>
+              <a class="mini-proj moldura-link" href={`/trabalhos/${p.slug}`}>
+                <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
+                <span class="mt-4 block text-h4 font-bold">{p.nome}</span>
+                <span class="mt-1 block text-meta text-escuro-2">{metaProjeto(p)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {s.relacionados === "demo" && (
+    <section class="bg-noite py-secao" aria-labelledby="rel-titulo">
+      <div class="container-bf grade items-center gap-y-10">
+        <div class="col-span-4 md:col-span-8 lg:col-span-5">
+          <h2 id="rel-titulo" class="text-h2 font-extrabold">Veja um atendimento de exemplo</h2>
+          <p class="mt-5 max-w-[46ch] text-corpo-lg text-claro-2">Uma conversa de exemplo, com uma padaria fictícia, para mostrar como o agente responde e quando ele passa para uma pessoa.</p>
+        </div>
+        <div class="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8">
+          <DemoChat />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Duvidas titulo={`Dúvidas sobre ${nomeMinusculo}`} itens={s.duvidas} id="duvidas" />
+  <ChamadaFinal link={s.whats} />
+</Base>

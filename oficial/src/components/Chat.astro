@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/marca/bluefox-logo-512.png";
+import IconeWhats from "./IconeWhats.astro";
+import { WA_ORCAMENTO } from "../data/site";
+---
+<div class="barra-fixa" data-barra inert>
+  <a class="btn btn-claro" href={WA_ORCAMENTO} target="_blank" rel="noopener"><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+  <span class="encaixe" data-encaixe aria-hidden="true"></span>
+</div>
+<div class="chat-fundo" data-chat-fundo aria-hidden="true"></div>
+<div id="chat" class="chat" role="dialog" aria-modal="false" aria-labelledby="chat-nome" data-aberto="false">
+  <div class="chat-cabeca" data-chat-arrasto>
+    <div class="alca" aria-hidden="true"></div>
+    <div class="chat-topo">
+      <Image src={logo} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-[12px]" />
+      <div class="min-w-0">
+        <p id="chat-nome" class="font-display text-[1.0625rem] font-bold leading-tight">Raposa da BlueFox</p>
+        <p class="text-meta text-escuro-2">Assistente da BlueFox IA</p>
+      </div>
+      <button type="button" class="ml-auto grid size-11 place-items-center rounded-[10px] text-2xl leading-none" aria-label="Fechar conversa" data-chat-fechar>×</button>
+    </div>
+  </div>
+  <div class="chat-msgs" role="log" aria-live="polite" data-chat-msgs>
+    <p class="balao-raposa">Oi! Eu sou a raposa da BlueFox IA. Me conta o que o seu negócio precisa: um site, responder mais rápido no WhatsApp, parar de fazer tudo na mão… Escreve do seu jeito que eu levo a sua mensagem para a nossa equipe no WhatsApp.</p>
+  </div>
+  <form class="chat-pe" data-chat-form novalidate>
+    <label for="chat-campo" class="sr-only">Sua mensagem</label>
+    <div class="flex items-end gap-2">
+      <textarea id="chat-campo" class="chat-campo" rows="1" maxlength="1000" placeholder="Escreva sua mensagem" aria-describedby="chat-erro chat-nota" enterkeyhint="send"></textarea>
+      <button type="submit" class="btn btn-escuro !min-h-12 shrink-0 !px-4"><IconeWhats />Enviar</button>
+    </div>
+    <p id="chat-erro" class="mt-2 text-pequeno font-semibold empty:hidden" aria-live="assertive" data-chat-erro></p>
+    <div class="mt-2 flex items-start justify-between gap-3">
+      <p id="chat-nota" class="text-pequeno text-escuro-2">Sua mensagem abre no WhatsApp, pronta para enviar.</p>
+      <p class="shrink-0 text-pequeno tabular-nums text-escuro-2" data-chat-conta hidden></p>
+    </div>
+  </form>
+</div>
+<p class="sr-only" aria-live="polite" data-aviso></p>

@@ -1,0 +1,28 @@
+---
+import { WA_DUVIDA } from "../data/site";
+interface Props { titulo: string; itens: { p: string; r: string }[]; id?: string }
+const { titulo, itens, id = "duvidas" } = Astro.props;
+// [PREENCHER ...] e [CONFIRMAR ...] ficam destacados para o Jeff completar
+function partes(t: string) {
+  return t.split(/(\[(?:PREENCHER|CONFIRMAR)[^\]]*\])/g).filter(Boolean).map((x) => ({ t: x, marca: /^\[(PREENCHER|CONFIRMAR)/.test(x) }));
+}
+---
+<section id={id} class="claro py-secao" aria-labelledby={`${id}-titulo`}>
+  <div class="container-bf grade gap-y-10">
+    <div class="col-span-4 md:col-span-8 lg:col-span-4">
+      <div class="lg:sticky lg:top-[120px]">
+        <h2 id={`${id}-titulo`} class="text-h2 font-extrabold">{titulo}</h2>
+        <p class="mt-6 text-corpo-lg">Não achou a sua?</p>
+        <a class="link-seta" href={WA_DUVIDA} target="_blank" rel="noopener">Perguntar no WhatsApp <span class="seta" aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </div>
+    <div class="col-span-4 md:col-span-8 lg:col-start-6 lg:col-span-7 border-t border-linha-clara">
+      {itens.map((i) => (
+        <details class="sanfona" name={id}>
+          <summary><h3 class="text-h4 font-bold">{i.p}</h3><span class="mais" aria-hidden="true"></span></summary>
+          <p class="resposta text-corpo">{partes(i.r).map((x) => x.marca ? <span class="preencher">{x.t}</span> : x.t)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

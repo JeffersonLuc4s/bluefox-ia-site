@@ -1,0 +1,81 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import "../styles/paginas.css";
+import Cabecalho from "../components/Cabecalho.astro";
+import Rodape from "../components/Rodape.astro";
+import RaposaBotao from "../components/RaposaBotao.astro";
+import Chat from "../components/Chat.astro";
+import { EMPRESA, INDEXAR } from "../data/site";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  raposaNaAbertura?: boolean; // true só na página inicial (a raposa nasce na abertura)
+  semRaposa?: boolean;
+  ld?: Record<string, unknown>[];
+}
+const { titulo, descricao, raposaNaAbertura = false, semRaposa = false, ld = [] } = Astro.props;
+const site = Astro.site!;
+const canonica = new URL(Astro.url.pathname, site).href;
+const og = new URL("/og.png", site).href;
+const empresa = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": new URL("/#empresa", site).href,
+  name: EMPRESA.nome,
+  url: new URL("/", site).href,
+  logo: new URL("/icon-512.png", site).href,
+  image: og,
+  telephone: "+55 85 9628-4102",
+  areaServed: { "@type": "Country", name: "Brasil" },
+  address: { "@type": "PostalAddress", addressLocality: EMPRESA.cidade, addressRegion: EMPRESA.uf, addressCountry: "BR" },
+  sameAs: [EMPRESA.instagramUrl],
+};
+const dados = [empresa, ...ld];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {!INDEXAR && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content="#0B1B3F" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="BlueFox IA" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A raposa azul da BlueFox IA sentada ao lado da frase: Seu negócio encontrado no Google e respondendo no WhatsApp." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-funnel-display" preload />
+    <Font cssVariable="--font-funnel-sans" preload />
+    <script is:inline>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("reduz");</script>
+    <script type="application/ld+json" set:html={JSON.stringify(dados)} />
+  </head>
+  <body>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    {!semRaposa && !raposaNaAbertura && <RaposaBotao />}
+    {!semRaposa && <Chat />}
+    <script>
+      import "../scripts/menu.ts";
+      import "../scripts/raposa.ts";
+      import "../scripts/chat.ts";
+      import "../scripts/demo.ts";
+    </script>
+  </body>
+</html>

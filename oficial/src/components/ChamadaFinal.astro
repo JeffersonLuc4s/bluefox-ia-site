@@ -1,0 +1,21 @@
+---
+import IconeWhats from "./IconeWhats.astro";
+import { EMPRESA, WA_CONVERSA, WA_ORCAMENTO } from "../data/site";
+interface Props { titulo?: string; link?: string }
+const { titulo = "Conta pra gente o que está travando no seu negócio.", link = WA_ORCAMENTO } = Astro.props;
+---
+<section id="chamada-final" class="chamada-final bg-sombra text-peito" aria-labelledby="chamada-titulo">
+  <div class="container-bf grade relative">
+    <div class="chamada-texto col-span-4 md:col-span-8 lg:col-span-7">
+      <h2 id="chamada-titulo" class="text-h2 font-extrabold">{titulo}</h2>
+      <p class="mt-5 max-w-[46ch] text-corpo-lg text-peito/85">A conversa é pelo WhatsApp e o orçamento é sem compromisso.</p>
+      <a class="btn btn-escuro mt-9 !min-h-[60px] w-full md:w-auto" href={link} target="_blank" rel="noopener" data-olhar><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+      <p class="mt-6 text-pequeno">
+        <a class="link" href={WA_CONVERSA} target="_blank" rel="noopener">WhatsApp {EMPRESA.whatsappVisivel}<span class="sr-only"> (abre em nova aba)</span></a>
+        <span aria-hidden="true"> · </span>
+        <a class="link" href={EMPRESA.instagramUrl} target="_blank" rel="noopener">Instagram @{EMPRESA.instagram}<span class="sr-only"> (abre em nova aba)</span></a>
+      </p>
+    </div>
+    <img class="chamada-raposa" src="/raposa/raposa-olha-esquerda.webp" alt="" width="560" height="888" loading="lazy" decoding="async" />
+  </div>
+</section>

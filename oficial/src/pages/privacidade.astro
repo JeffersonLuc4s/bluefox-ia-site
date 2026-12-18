@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { EMPRESA, WA_CONVERSA } from "../data/site";
+---
+<Base titulo="Política de privacidade | BlueFox IA" descricao="Como a BlueFox IA trata as informações de quem visita o site: o que é coletado, como funciona o chat da raposa e como pedir os seus direitos pela LGPD." semRaposa>
+  <article class="claro pagina-topo">
+    <div class="container-bf">
+      <div class="politica max-w-[68ch]">
+        <h1 class="text-display font-extrabold">Política de privacidade</h1>
+        <p class="mt-4 text-meta text-escuro-2">Atualizada em <span class="preencher">[PREENCHER data]</span></p>
+        <p class="!mt-8 text-corpo-lg">Este texto explica, em linguagem simples, o que acontece com as suas informações quando você visita o site da BlueFox IA.</p>
+
+        <h2 class="text-h4 font-bold">1. Quem somos</h2>
+        <p>A BlueFox IA cria sites, agentes de IA para WhatsApp, automações, sistemas e anúncios para pequenos negócios. Ficamos em {EMPRESA.cidade}, {EMPRESA.uf}, e atendemos todo o Brasil. O contato é pelo WhatsApp {EMPRESA.whatsappVisivel}. {EMPRESA.cnpj ? `CNPJ ${EMPRESA.cnpj}.` : <span class="preencher">[PREENCHER: CNPJ, se houver]</span>}</p>
+
+        <h2 class="text-h4 font-bold">2. O que coletamos</h2>
+        <p>O site não tem formulário nem cadastro. Você não precisa informar nome, e-mail ou telefone para navegar.</p>
+
+        <h2 class="text-h4 font-bold">3. A raposa do chat</h2>
+        <p>Hoje, o que você escreve no chat da raposa fica guardado só no seu navegador, enquanto a aba estiver aberta. Quando você envia, a mensagem abre no WhatsApp, pronta para você mandar. Nada é enviado para nós antes disso. <span class="preencher">[ATUALIZAR quando a IA for ligada]</span></p>
+
+        <h2 class="text-h4 font-bold">4. Medição de visitas</h2>
+        <p><span class="preencher">[PREENCHER: Cloudflare Web Analytics, sem cookies, ou nenhuma medição]</span></p>
+
+        <h2 class="text-h4 font-bold">5. WhatsApp</h2>
+        <p>Quando você conversa com a gente pelo WhatsApp, a conversa também segue a política de privacidade da Meta, dona do WhatsApp.</p>
+
+        <h2 class="text-h4 font-bold">6. Seus direitos pela LGPD</h2>
+        <p>Pela Lei Geral de Proteção de Dados, você pode pedir para saber quais dados seus nós temos, corrigir, apagar ou deixar de receber mensagens. Basta pedir pelo WhatsApp que a gente responde.</p>
+
+        <h2 class="text-h4 font-bold">7. Contato</h2>
+        <p>Dúvidas sobre esta política? Fale com a gente pelo <a class="link" href={WA_CONVERSA} target="_blank" rel="noopener">WhatsApp {EMPRESA.whatsappVisivel}<span class="sr-only"> (abre em nova aba)</span></a> ou pelo <a class="link" href={EMPRESA.instagramUrl} target="_blank" rel="noopener">Instagram @{EMPRESA.instagram}<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -3,6 +3,7 @@ import { wa } from "./site";
 export type Servico = {
   slug: string;
   nome: string; // nome curto, para links e rodapé
+  nomeDuvidas: string; // como aparece em "Dúvidas sobre ..."
   h1: string;
   titulo: string; // <title>
   descricao: string; // meta description
@@ -18,6 +19,7 @@ export const servicos: Servico[] = [
   {
     slug: "sites",
     nome: "Sites",
+    nomeDuvidas: "sites",
     h1: "Criação de sites em Fortaleza para negócios de todo o Brasil",
     titulo: "Criação de sites em Fortaleza | BlueFox IA",
     descricao:
@@ -45,6 +47,7 @@ export const servicos: Servico[] = [
   {
     slug: "agente-de-ia-whatsapp",
     nome: "Agentes de IA",
+    nomeDuvidas: "agentes de IA",
     h1: "Agente de IA para WhatsApp",
     titulo: "Agente de IA para WhatsApp | BlueFox IA",
     descricao:
@@ -71,6 +74,7 @@ export const servicos: Servico[] = [
   {
     slug: "automacoes",
     nome: "Automações",
+    nomeDuvidas: "automações",
     h1: "Automações para o seu negócio parar de fazer tudo na mão",
     titulo: "Automações para pequenos negócios | BlueFox IA",
     descricao:
@@ -94,6 +98,7 @@ export const servicos: Servico[] = [
   {
     slug: "sistemas",
     nome: "Sistemas",
+    nomeDuvidas: "sistemas",
     h1: "Sistemas sob medida para o seu negócio",
     titulo: "Sistemas sob medida | BlueFox IA",
     descricao:
@@ -107,7 +112,7 @@ export const servicos: Servico[] = [
       { t: "Acesso com login para você e a sua equipe", d: "Cada pessoa entra com o próprio acesso." },
       { t: "Feito do jeito que o seu negócio já trabalha", d: "O sistema se adapta ao seu jeito, e não o contrário." },
     ],
-    relacionados: "projetos",
+    relacionados: "nenhum",
     duvidas: [
       { p: "Quanto custa um sistema?", r: "Depende do que ele precisa fazer. [PREENCHER: faixa de preço ou como é calculado]" },
       { p: "Quanto tempo leva?", r: "[PREENCHER: prazo médio de um sistema]. O prazo fica escrito na proposta." },
@@ -118,6 +123,7 @@ export const servicos: Servico[] = [
   {
     slug: "trafego-pago",
     nome: "Tráfego pago",
+    nomeDuvidas: "tráfego pago",
     h1: "Tráfego pago: anúncios no Instagram, Facebook e Google",
     titulo: "Tráfego pago no Instagram, Facebook e Google | BlueFox IA",
     descricao:

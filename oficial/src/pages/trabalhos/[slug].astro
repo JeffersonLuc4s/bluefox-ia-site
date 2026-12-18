@@ -25,8 +25,9 @@ const ld = [{
 }];
 ---
 <Base titulo={titulo} descricao={descricao} ld={ld}>
-  <section class="claro pagina-topo" data-abertura aria-labelledby="proj-titulo">
+  <section class="claro pagina-topo" aria-labelledby="proj-titulo">
     <div class="container-bf">
+      <div data-abertura>
       <nav aria-label="Trilha" class="text-meta text-escuro-2">
         <ol class="trilha">
           <li><a href="/#trabalhos">Trabalhos</a></li>
@@ -41,12 +42,13 @@ const ld = [{
         <a class="btn btn-escuro" href={p.url} target="_blank" rel="noopener" data-olhar>Visitar o site <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
         <a class="link-sec" href={quero} target="_blank" rel="noopener" data-olhar>Quero um site assim<span class="sr-only"> (abre no WhatsApp)</span></a>
       </div>
+      </div>
 
       <div class="mt-12 md:mt-16" data-olhar-projeto>
         <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes="(min-width: 1280px) 1200px, calc(100vw - 40px)" prioridade />
       </div>
 
-      <div class="celulares mt-12 md:mt-20" aria-label="Telas do site no celular" role="group">
+      <div class="celulares mt-12 md:mt-20" aria-label="Telas do site no celular" role="group" tabindex="0">
         {p.celular.map((c) => (
           <div data-olhar-projeto>
             <MolduraCel img={c.img} alt={c.alt} sizes="(min-width: 768px) 300px, 85vw" />
@@ -69,7 +71,7 @@ const ld = [{
         <p class="nota-conceito mt-10 max-w-[68ch] text-escuro-2">Projeto conceito: {p.nota}. Criamos para mostrar como seria um site para esse ramo.</p>
       )}
 
-      <a class="proximo mt-16 md:mt-24" href={`/trabalhos/${proximo.slug}`}>
+      <a class="proximo mt-16 md:mt-24" href={`/trabalhos/${proximo.slug}/`}>
         <span class="text-h3 font-bold">Próximo trabalho: {proximo.nome}</span>
         <span class="seta text-h3" aria-hidden="true">→</span>
       </a>

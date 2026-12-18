@@ -42,7 +42,7 @@ const dados = [empresa, ...ld];
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     {!INDEXAR && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonica} />
+    {Astro.url.pathname.replace(/\/$/, "") !== "/404" && <link rel="canonical" href={canonica} />}
     <meta name="theme-color" content="#0B1B3F" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />

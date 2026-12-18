@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import MolduraNav from "../../components/MolduraNav.astro";
+import MolduraCel from "../../components/MolduraCel.astro";
 import ComoTrabalhamos from "../../components/ComoTrabalhamos.astro";
 import DemoChat from "../../components/DemoChat.astro";
 import Duvidas from "../../components/Duvidas.astro";
@@ -14,7 +15,6 @@ export function getStaticPaths() {
 }
 interface Props { s: Servico }
 const { s } = Astro.props;
-const nomeMinusculo = s.nome.toLowerCase();
 const perguntasProntas = s.duvidas.filter((d) => !d.r.includes("["));
 const ld: Record<string, unknown>[] = [{
   "@context": "https://schema.org",
@@ -65,11 +65,13 @@ if (perguntasProntas.length) {
     <section class="claro py-secao" aria-labelledby="rel-titulo">
       <div class="container-bf">
         <h2 id="rel-titulo" class="text-h2 font-extrabold">Trabalhos relacionados</h2>
-        <ul class="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {projetos.map((p) => (
-            <li data-olhar-projeto>
-              <a class="mini-proj moldura-link" href={`/trabalhos/${p.slug}`}>
-                <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />
+        <ul class="relacionados mt-10">
+          {projetos.map((p, i) => (
+            <li class={`rel rel-${i + 1}`} data-olhar-projeto>
+              <a class="mini-proj moldura-link" href={`/trabalhos/${p.slug}/`}>
+                {i < 2
+                  ? <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes={i === 0 ? "(min-width: 1024px) 588px, calc(100vw - 40px)" : "(min-width: 1024px) 282px, (min-width: 768px) 332px, calc(100vw - 40px)"} />
+                  : <MolduraCel img={p.celular[0].img} alt={p.celular[0].alt} sizes="220px" />}
                 <span class="mt-4 block text-h4 font-bold">{p.nome}</span>
                 <span class="mt-1 block text-meta text-escuro-2">{metaProjeto(p)}</span>
               </a>
@@ -94,6 +96,6 @@ if (perguntasProntas.length) {
     </section>
   )}
 
-  <Duvidas titulo={`Dúvidas sobre ${nomeMinusculo}`} itens={s.duvidas} id="duvidas" />
+  <Duvidas titulo={`Dúvidas sobre ${s.nomeDuvidas}`} itens={s.duvidas} id="duvidas" />
   <ChamadaFinal link={s.whats} />
 </Base>

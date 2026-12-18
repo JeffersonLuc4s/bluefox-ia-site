@@ -18,13 +18,13 @@ import { EMPRESA, WA_CONVERSA } from "../data/site";
       <nav aria-label="Serviços" class="col-span-2 md:col-span-3 lg:col-span-3">
         <h2 class="font-sans text-pequeno font-bold text-peito">Serviços</h2>
         <ul class="mt-4 space-y-1 text-claro-2">
-          {servicos.map((s) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/servicos/${s.slug}`}>{s.nome}</a></li>)}
+          {servicos.map((s) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Trabalhos" class="col-span-2 md:col-span-2 lg:col-span-2">
         <h2 class="font-sans text-pequeno font-bold text-peito">Trabalhos</h2>
         <ul class="mt-4 space-y-1 text-claro-2">
-          {projetos.map((p) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/trabalhos/${p.slug}`}>{p.nome}</a></li>)}
+          {projetos.map((p) => <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={`/trabalhos/${p.slug}/`}>{p.nome}</a></li>)}
         </ul>
       </nav>
       <div class="col-span-4 md:col-span-3 lg:col-span-3">
@@ -32,7 +32,7 @@ import { EMPRESA, WA_CONVERSA } from "../data/site";
         <ul class="mt-4 space-y-1 text-claro-2">
           <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={WA_CONVERSA} target="_blank" rel="noopener">WhatsApp {EMPRESA.whatsappVisivel}<span class="sr-only"> (abre em nova aba)</span></a></li>
           <li><a class="inline-flex min-h-11 items-center hover:text-peito" href={EMPRESA.instagramUrl} target="_blank" rel="noopener">Instagram @{EMPRESA.instagram}<span class="sr-only"> (abre em nova aba)</span></a></li>
-          <li><a class="inline-flex min-h-11 items-center hover:text-peito" href="/privacidade">Privacidade</a></li>
+          <li><a class="inline-flex min-h-11 items-center hover:text-peito" href="/privacidade/">Privacidade</a></li>
         </ul>
       </div>
     </div>

@@ -7,6 +7,11 @@ if (botao && menu) {
     menu.classList.toggle("aberto", sim);
     sim ? menu.removeAttribute("inert") : menu.setAttribute("inert", "");
     raiz.classList.toggle("menu-aberto", sim);
+    // o resto da página fica fora do Tab enquanto o menu cobre a tela
+    document.querySelectorAll<HTMLElement>("main, footer, [data-barra], #raposa").forEach((el) => {
+      if (sim) { if (!el.hasAttribute("inert")) { el.setAttribute("inert", ""); el.dataset.inertMenu = ""; } }
+      else if ("inertMenu" in el.dataset) { el.removeAttribute("inert"); delete el.dataset.inertMenu; }
+    });
     botao.setAttribute("aria-expanded", String(sim));
     botao.textContent = sim ? "Fechar" : "Menu";
     if (sim) menu.querySelector<HTMLElement>("a")?.focus();

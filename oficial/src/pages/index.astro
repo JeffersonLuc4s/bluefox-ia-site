@@ -42,13 +42,13 @@ const faqLd = {
           <a class="btn btn-claro" href={WA_ORCAMENTO} target="_blank" rel="noopener" data-olhar><IconeWhats />Pedir orçamento no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
           <a class="link-sec" href="#trabalhos" data-olhar>Ver trabalhos</a>
         </div>
-        <p class="abertura-legenda text-meta text-claro-2">Site real: Colégio Ipuense, escola de Ipu (CE) desde 1952. <a class="link text-peito" href="/trabalhos/colegio-ipuense">Ver o projeto</a></p>
+        <p class="abertura-legenda text-meta text-claro-2">Site real: Colégio Ipuense, escola de Ipu (CE) desde 1952. <a class="link text-peito" href="/trabalhos/colegio-ipuense/">Ver o projeto</a></p>
       </div>
       <div class="cena no-escuro">
-        <a class="cena-nav moldura-link" href="/trabalhos/colegio-ipuense" data-olhar data-olhar-padrao aria-label="Ver o projeto do Colégio Ipuense">
+        <a class="cena-nav moldura-link" href="/trabalhos/colegio-ipuense/" data-olhar data-olhar-padrao aria-label="Ver o projeto do Colégio Ipuense">
           <MolduraNav img={colegio.desk} alt={colegio.altDesk} endereco={colegio.endereco} sizes="(min-width: 1024px) 600px, (min-width: 768px) 510px, 1px" prioridade />
         </a>
-        <a class="cena-cel moldura-link" href="/trabalhos/colegio-ipuense" data-olhar tabindex="-1" aria-hidden="true">
+        <a class="cena-cel moldura-link" href="/trabalhos/colegio-ipuense/" data-olhar tabindex="-1" aria-hidden="true">
           <MolduraCel img={colegio.celular[0].img} alt="" sizes="(min-width: 1024px) 168px, (min-width: 768px) 132px, 128px" prioridade />
         </a>
         <div class="vaga" data-raposa-casa>
@@ -73,10 +73,10 @@ const faqLd = {
         return (
           <article class:list={["proj", `proj--${v}`]} aria-labelledby={`proj-${p.slug}`}>
             <div class:list={["pm", `pm--${v}`]} data-olhar-projeto>
-              <a class="pm-nav moldura-link" href={`/trabalhos/${p.slug}`} data-olhar aria-label={`Ver o projeto ${p.nome}`}>
+              <a class="pm-nav moldura-link" href={`/trabalhos/${p.slug}/`} data-olhar aria-label={`Ver o projeto ${p.nome}`}>
                 <MolduraNav img={p.desk} alt={p.altDesk} endereco={p.endereco} sizes={v === "burgers" ? "(min-width: 1024px) 300px, (min-width: 768px) 420px, 220px" : "(min-width: 768px) 690px, 220px"} />
               </a>
-              <a class="pm-cel moldura-link" href={`/trabalhos/${p.slug}`} data-olhar tabindex="-1" aria-hidden="true">
+              <a class="pm-cel moldura-link" href={`/trabalhos/${p.slug}/`} data-olhar tabindex="-1" aria-hidden="true">
                 <MolduraCel img={p.celular[0].img} alt="" sizes={v === "burgers" ? "(min-width: 768px) 260px, 200px" : "(min-width: 1024px) 220px, (min-width: 768px) 160px, 200px"} />
               </a>
             </div>
@@ -90,7 +90,7 @@ const faqLd = {
               {p.nota && <p class="pt-nota text-pequeno text-escuro-2">Projeto conceito: {p.nota}.</p>}
               <p class="pt-links">
                 <a class="link-seta" href={p.url} target="_blank" rel="noopener">{v === "colegio" ? `Visitar ${p.endereco}` : "Visitar o site"} <span class="seta" aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-                <a class="link-seta" href={`/trabalhos/${p.slug}`}>{v === "colegio" ? "Ver o projeto completo" : "Ver o projeto"} <span class="seta" aria-hidden="true">→</span></a>
+                <a class="link-seta" href={`/trabalhos/${p.slug}/`}>{v === "colegio" ? "Ver o projeto completo" : "Ver o projeto"} <span class="seta" aria-hidden="true">→</span></a>
               </p>
             </div>
           </article>
@@ -112,7 +112,7 @@ const faqLd = {
         <div class="srv-a">
           <h3 class="frase-problema text-frase-xl font-bold">Ninguém me acha no Google.</h3>
           <p class="mt-5 max-w-[46ch] text-corpo-lg text-claro-2">Um site rápido, bonito no celular e escrito para quem procura o que você vende na sua cidade. Com botão direto para o seu WhatsApp.</p>
-          <a class="link-seta mt-4" href="/servicos/sites">Ver o serviço de sites <span class="seta" aria-hidden="true">→</span></a>
+          <a class="link-seta mt-4" href="/servicos/sites/">Ver o serviço de sites <span class="seta" aria-hidden="true">→</span></a>
         </div>
         <div class="srv-b">
           <h3 class="frase-problema text-frase font-bold">Demoro para responder cliente.</h3>
@@ -122,7 +122,7 @@ const faqLd = {
             <p class="text-meta text-claro-2">exemplo</p>
           </div>
           <p class="mt-5 text-corpo text-claro-2">Um agente de IA atende no seu WhatsApp a qualquer hora, responde as dúvidas mais comuns e passa para você o que precisa de uma pessoa.</p>
-          <a class="link-seta mt-3" href="/servicos/agente-de-ia-whatsapp">Ver o serviço de agentes de IA <span class="seta" aria-hidden="true">→</span></a>
+          <a class="link-seta mt-3" href="/servicos/agente-de-ia-whatsapp/">Ver o serviço de agentes de IA <span class="seta" aria-hidden="true">→</span></a>
         </div>
       </div>
 
@@ -130,7 +130,7 @@ const faqLd = {
         <div class="srv-c-texto">
           <h3 class="frase-problema text-frase font-bold">Faço tudo na mão.</h3>
           <p class="mt-4 text-corpo-lg text-claro-2">Automação faz o trabalho repetido por você. Você para de copiar e colar.</p>
-          <a class="link-seta mt-3" href="/servicos/automacoes">Ver o serviço de automações <span class="seta" aria-hidden="true">→</span></a>
+          <a class="link-seta mt-3" href="/servicos/automacoes/">Ver o serviço de automações <span class="seta" aria-hidden="true">→</span></a>
         </div>
         <ol class="srv-fluxo" aria-label="Exemplo de automação">
           <li>Chega uma mensagem</li>
@@ -143,12 +143,12 @@ const faqLd = {
         <div class="srv-d">
           <h3 class="frase-problema text-frase font-bold">Minha planilha não dá mais conta.</h3>
           <p class="mt-4 text-corpo-lg text-claro-2">Um sistema do jeito que o seu negócio funciona: pedidos, agenda, estoque e clientes num lugar só, no computador e no celular.</p>
-          <a class="link-seta mt-3" href="/servicos/sistemas">Ver o serviço de sistemas <span class="seta" aria-hidden="true">→</span></a>
+          <a class="link-seta mt-3" href="/servicos/sistemas/">Ver o serviço de sistemas <span class="seta" aria-hidden="true">→</span></a>
         </div>
         <div class="srv-e">
           <h3 class="frase-problema text-frase-xl font-bold">Preciso de mais clientes.</h3>
           <p class="mt-5 max-w-[52ch] text-corpo-lg text-claro-2">Anúncios no Instagram, no Facebook e no Google para quem está perto e procura o que você vende. Você vê quanto gastou e o que voltou. Ninguém pode garantir resultado, e a gente não promete.</p>
-          <a class="link-seta mt-4" href="/servicos/trafego-pago">Ver o serviço de tráfego pago <span class="seta" aria-hidden="true">→</span></a>
+          <a class="link-seta mt-4" href="/servicos/trafego-pago/">Ver o serviço de tráfego pago <span class="seta" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>

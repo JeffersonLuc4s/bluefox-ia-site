@@ -1,7 +1,8 @@
 // Chat genérico da raposa. Hoje sem IA: a pessoa escreve e o envio abre o WhatsApp com a mensagem pronta.
 // Quando a IA for ligada, troque só o adaptador `enviar` (o contrato já está pronto).
 
-const NUMERO = "558596284102";
+import { EMPRESA } from "../data/site";
+const NUMERO = EMPRESA.whatsappNumero;
 const linkWhats = (texto: string) => `https://wa.me/${NUMERO}?text=${encodeURIComponent(`Olá! Vim pelo site da BlueFox IA.\n\n${texto}`)}`;
 
 export type Resposta = { tipo: "resposta" | "whatsapp" | "erro"; texto: string; link?: string };

@@ -236,7 +236,7 @@ html.js:not(.reduz) .cena .vaga > .pose-fixa { visibility: hidden; }
 .balao { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 1rem; line-height: 1.45; }
 .balao .hora { display: block; margin-top: 4px; font-size: .75rem; font-weight: 500; }
 .balao-cliente { align-self: flex-end; background: var(--color-sombra); color: var(--color-peito); border-bottom-right-radius: 4px; }
-.balao-cliente .hora { color: rgb(243 249 249 / .75); text-align: right; }
+.balao-cliente .hora { color: rgb(243 249 249 / .82); text-align: right; }
 .balao-agente { align-self: flex-start; background: rgb(243 249 249 / .08); color: var(--color-peito); border-bottom-left-radius: 4px; }
 .balao-agente .hora { color: var(--color-claro-2); }
 

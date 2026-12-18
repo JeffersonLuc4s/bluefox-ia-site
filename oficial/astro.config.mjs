@@ -12,7 +12,18 @@ export default defineConfig({
   build: { format: "directory" },
   vite: { plugins: [tailwindcss()] },
   integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
-  security: { csp: true },
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "media-src 'self' blob:",
+        "connect-src 'self'",
+        "worker-src 'none'",
+        "manifest-src 'self'",
+      ],
+    },
+  },
   fonts: [
     {
       provider: fontProviders.local(),

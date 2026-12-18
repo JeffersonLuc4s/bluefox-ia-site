@@ -499,6 +499,16 @@ function iniciar(fox: HTMLButtonElement) {
     // baixa o vídeo inteiro: assim dá para pular para qualquer quadro
     fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => usar(URL.createObjectURL(b)), () => usar(url));
   }
+  // só baixa o vídeo quando a pessoa interage (mexe o mouse, toca, rola ou usa o teclado):
+  // quem só abre e sai não gasta dados, e o WebGL não pesa na abertura
   const ocioso = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 200));
-  if (document.readyState === "complete") ocioso(carregar); else addEventListener("load", () => ocioso(carregar));
+  const gatilhos = ["pointermove", "pointerdown", "touchstart", "scroll", "keydown", "wheel"];
+  let pediu = false;
+  const iniciar = () => {
+    if (pediu) return; pediu = true;
+    gatilhos.forEach((g) => removeEventListener(g, iniciar));
+    ocioso(carregar);
+  };
+  const armar = () => gatilhos.forEach((g) => addEventListener(g, iniciar, { passive: true }));
+  if (document.readyState === "complete") armar(); else addEventListener("load", armar);
 }

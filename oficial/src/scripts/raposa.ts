@@ -256,7 +256,7 @@ function iniciar(fox: HTMLButtonElement) {
       soltar(); fox.classList.add("aparece-devagar");
       pose.src = "/raposa/raposa-frente.webp";
       colocar("canto");
-    } else { colocar("canto"); }
+    } else { fox.style.width = W0 + "px"; fox.style.height = H0 + "px"; colocar("canto"); }
     espelho = true; fox.classList.add("espelho");
     checarGatilho(true);
     visibilidade();
@@ -266,7 +266,11 @@ function iniciar(fox: HTMLButtonElement) {
     return;
   }
 
-  if (modo === "canto") { colocar("canto"); }
+  if (modo === "canto") {
+    // nas páginas sem abertura ela já nasce solta: precisa do tamanho base (o soltar() não roda)
+    fox.style.width = W0 + "px"; fox.style.height = H0 + "px";
+    colocar("canto");
+  }
   checarGatilho(true);
   if (!casa) visibilidade();
   let pedidoScroll = false;

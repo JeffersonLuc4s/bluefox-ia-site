@@ -86,7 +86,7 @@ html:not(.js) .raposa { display: none; }
   .pm--colegio .pm-cel { width: 220px; right: 0; }
   .proj--colegio .pt { grid-column: 9 / 13; margin-top: 0; }
   .proj--colegio .pt-dl { grid-template-columns: 1fr; }
-  .proj--barber, .proj--burgers { padding-top: 112px; border-top: 0; }
+  .proj + .proj--barber, .proj + .proj--burgers { padding-top: 112px; border-top: 0; }
   .proj--barber { grid-column: 1 / 8; }
   .pm--barber .pm-cel { width: 150px; right: 24px; }
   .proj--burgers { grid-column: 8 / 13; }
